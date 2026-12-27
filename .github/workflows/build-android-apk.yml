@@ -1,0 +1,107 @@
+name: Build Official Android APK (TWA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: 'Live HTTPS App URL (leave blank for default)'
+        required: false
+        default: 'https://ais-pre-7xx6pttyj6ydy2mczmisb7-264724996768.asia-southeast1.run.app'
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Bubblewrap CLI
+        run: npm install -g @bubblewrap/cli
+
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > android.keystore
+            echo "STORE_PASS=$KEYSTORE_PASS" >> $GITHUB_ENV
+            echo "KEY_ALIAS=${KEY_ALIAS:-semariya}" >> $GITHUB_ENV
+            echo "KEY_PASS=${KEY_PASS:-$KEYSTORE_PASS}" >> $GITHUB_ENV
+          else
+            PASS="semariya-$(date +%s)"
+            keytool -genkeypair -v \
+              -keystore android.keystore \
+              -alias semariya \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "$PASS" \
+              -keypass "$PASS" \
+              -dname "CN=Semariya Church Ministry, O=Semariya Church, L=Semariya, ST=MP, C=IN"
+            echo "STORE_PASS=$PASS" >> $GITHUB_ENV
+            echo "KEY_ALIAS=semariya" >> $GITHUB_ENV
+            echo "KEY_PASS=$PASS" >> $GITHUB_ENV
+            echo "WARNING: Generated a temporary keystore. Add ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD secrets for permanent Play Store updates." >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Extract SHA-256 certificate fingerprint
+        run: |
+          FP=$(keytool -list -v -keystore android.keystore -alias "$KEY_ALIAS" -storepass "$STORE_PASS" | awk '/SHA256:/ {print $2}')
+          echo "### Android TWA SHA-256 Fingerprint" >> $GITHUB_STEP_SUMMARY
+          echo "\`$FP\`" >> $GITHUB_STEP_SUMMARY
+          echo "Set \`ANDROID_TWA_SHA256=$FP\` in your server environment (or copy Asset Links JSON from the Admin Panel) so the APK opens full-screen without the Chrome bar." >> $GITHUB_STEP_SUMMARY
+
+      - name: Update Bubblewrap Android project & build signed APK / AAB
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ env.STORE_PASS }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ env.KEY_PASS }}
+        run: |
+          APP_URL="${{ inputs.app_url || 'https://ais-pre-7xx6pttyj6ydy2mczmisb7-264724996768.asia-southeast1.run.app' }}"
+          HOST=$(echo "$APP_URL" | sed -E 's|^https?://||; s|/.*$||')
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('twa-manifest.json', 'utf8'));
+            m.host = process.argv[1];
+            m.fullScopeUrl = 'https://' + process.argv[1] + '/';
+            m.webManifestUrl = 'https://' + process.argv[1] + '/manifest.webmanifest';
+            m.iconUrl = 'https://' + process.argv[1] + '/pwa-512x512.png';
+            m.maskableIconUrl = 'https://' + process.argv[1] + '/pwa-maskable-512x512.png';
+            m.signingKey = { path: './android.keystore', alias: process.env.KEY_ALIAS || 'semariya' };
+            fs.writeFileSync('twa-manifest.json', JSON.stringify(m, null, 2));
+          " "$HOST"
+          yes | bubblewrap update --skipVersionUpgrade
+          bubblewrap build --skipPwaValidation
+
+      - name: Upload signed APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: semariya-church-android-apk
+          path: app-release-signed.apk
+          if-no-files-found: error
+
+      - name: Upload Play Store AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: semariya-church-android-aab
+          path: app-release-bundle.aab
+          if-no-files-found: warn

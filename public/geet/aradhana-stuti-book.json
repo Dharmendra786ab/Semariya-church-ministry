@@ -1,0 +1,142 @@
+{
+  "bookId": "aradhana",
+  "titleHi": "आराधना एवं स्तुति संग्रह",
+  "titleEn": "Worship & Praise Book",
+  "version": "1.0",
+  "descriptionHi": "कलीसिया संगति, स्तुति और रविवार आराधना के लिए हिंदी एवं अंग्रेजी के सुंदर भक्ति और आराधना गीत।",
+  "descriptionEn": "Congregational Hindi & English praise, adoration, and Sunday worship songs for church fellowship.",
+  "songs": [
+    {
+      "id": "aradhana-001",
+      "number": 1,
+      "category": "praise",
+      "titleHi": "महिमा हो प्रभु तेरे नाम की",
+      "titleEn": "Glory to Your Name, O Lord",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "भजन संहिता 96:1-3 / Psalm 96:1-3",
+      "lyricsHi": "कोरस:\nमहिमा हो प्रभु तेरे नाम की,\nस्तुति हो सदा तेरे काम की।\nस्वर्ग और धरती गाएँ मिलकर,\nजय हो यीशु महान राजा की!\n\n1.\nसुबह की किरनें तेरा गीत गाती हैं,\nतेरी दया प्रतिदिन नई आती है।\nहर साँस में बस एक यही तराना,\nतू ही है सच्चा परमेश्वर हमारा।\n\n2.\nहाथ उठाकर आओ आराधना करें,\nप्रेम और सच्चाई से उसकी वंदना करें।\nदुख के अंधेरे में वही उजाला,\nहर विश्वासी का सच्चा रखवाला।\n\n3.\nजन-जन तक पहुँचे तेरा शुभ संदेश,\nमिट जाए सबका भय और क्लेश।\nआज और सदाकाल तेरा राज्य रहे,\nतेरी करुणा की धारा बहती रहे।",
+      "lyricsEn": "Chorus:\nGlory be to Your name, O Lord,\nPraise forever for all Your works.\nHeaven and earth sing together,\nVictory to Jesus, our mighty King!\n\n1.\nMorning sunbeams sing Your song,\nYour mercies are new every single day.\nWithin every breath rises this melody:\nYou alone are our true God.\n\n2.\nLift your hands and come let us worship,\nAdore Him in spirit, love, and truth.\nHe is the light in grief's darkness,\nThe faithful keeper of every believer.\n\n3.\nLet Your good news reach every nation,\nRemoving all fear and deep sorrow.\nNow and forever may Your kingdom stand,\nAnd the river of Your mercy keep flowing."
+    },
+    {
+      "id": "aradhana-002",
+      "number": 2,
+      "category": "praise",
+      "titleHi": "धन्य है तेरा पवित्र नाम",
+      "titleEn": "Blessed Be Your Holy Name",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "भजन संहिता 113:2 / Psalm 113:2",
+      "lyricsHi": "कोरस:\nधन्य है तेरा पवित्र नाम,\nधन्य है यीशु तेरा धाम।\nअनादि से अनंत तक तू ही प्रभु,\nतुझे कोटि-कोटि हमारा प्रणाम।\n\n1.\nजब मन थक जाए राह चलते-चलते,\nतेरे नाम से नई उमंगें खिलती हैं।\nतू ही सहारा गिरते हुए को,\nतेरी कृपा हर पल मिलती है।\n\n2.\nतेरी महिमा के गीत हम गाएँ,\nदिल के मंदिर में तुझे बसाएँ।\nसिर्फ तू ही है योग्य आराधना के,\nअपना जीवन तुझ पर चढ़ाएँ।\n\n3.\nआनंद से भरकर ताली बजाएँ,\nतेरी भलाई सबको सुनाएँ।\nयीशु के जैसा न कोई दूसरा,\nसदा उसी के गुण हम गाएँ।",
+      "lyricsEn": "Chorus:\nBlessed be Your holy name,\nBlessed be Your dwelling place, Jesus.\nFrom everlasting to everlasting You are Lord;\nWe offer You our deepest reverence.\n\n1.\nWhen the heart grows tired on the road,\nFresh hope blossoms at the sound of Your name.\nYou lift up the one who is falling,\nAnd Your grace meets us every moment.\n\n2.\nWe sing songs of Your majesty,\nWelcoming You into the temple of our hearts.\nYou alone are worthy of worship;\nWe lay down our lives before You.\n\n3.\nClap with joy and gladness,\nProclaim His goodness to everyone.\nThere is none other like Jesus;\nForever we will sing His praise."
+    },
+    {
+      "id": "aradhana-003",
+      "number": 3,
+      "category": "grace",
+      "titleHi": "तेरे प्रेम की गहराई अनंत है",
+      "titleEn": "Endless Is the Depth of Your Love",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "रोमियों 8:38-39 / Romans 8:38-39",
+      "lyricsHi": "कोरस:\nतेरे प्रेम की गहराई अनंत है प्रभु,\nसागर से भी ऊँचा तेरा अनुग्रह है।\nन कुछ अलग कर सके हमें तेरे प्यार से,\nतेरा हाथ सदा हमारे सिर पर है।\n\n1.\nजब मैं भटका था अंधियारी गलियों में,\nतूने पुकारा मुझे अपनी ही बाहों में।\nमेरी कमियों को तूने कभी न गिना,\nअपनी दया से मुझे फिर से नया किया।\n\n2.\nजीवन की आँधियों में तू मेरा लंगर,\nहर संकट में तू ही मेरा संबल।\nजब कोई साथ न दे इस संसार में,\nतू खड़ा रहता है मेरे द्वार पे।\n\n3.\nअब मेरा गीत बस यही है प्रभु,\nतेरे बिना कुछ भी नहीं है जीवन।\nतेरे प्रेम में जीना, तेरे लिए गाना,\nयही है मेरा सबसे प्यारा बंधन।",
+      "lyricsEn": "Chorus:\nEndless is the depth of Your love, O Lord;\nHigher than the heavens is Your grace.\nNothing can separate us from Your love;\nYour hand rests constantly upon us.\n\n1.\nWhen I wandered through darkened lanes,\nYou called me back into Your open arms.\nYou never kept count of my failings;\nBy Your mercy You made me new again.\n\n2.\nIn life's fierce storms You are my anchor,\nIn every trial You are my strength.\nWhen no one stands beside me in this world,\nYou remain faithful at my door.\n\n3.\nNow my only song is this, O Lord:\nWithout You life holds nothing true.\nTo live in Your love and sing for You\nIs my most precious bond."
+    },
+    {
+      "id": "aradhana-004",
+      "number": 4,
+      "category": "praise",
+      "titleHi": "आओ मिलकर प्रभु को सराहें",
+      "titleEn": "Come Together and Extol the Lord",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "भजन संहिता 34:3 / Psalm 34:3",
+      "lyricsHi": "कोरस:\nआओ मिलकर प्रभु को सराहें,\nएक स्वर में उसकी जय गाएँ।\nवह भला है, उसकी करुणा सदा,\nहाथ जोड़कर शीश झुकाएँ।\n\n1.\nसब जातियों के लोगों आओ,\nउसके द्वार पर खुशी से जाओ।\nधन्यवाद की भेंट चढ़ाकर,\nउसके आँगन में गीत सुनाओ।\n\n2.\nउसने किए हैं अद्भुत काम,\nसबसे ऊँचा है यीशु नाम।\nहर रोग, हर भय को दूर भगाए,\nटूटे दिलों को दे आराम।\n\n3.\nउसके वचन पर जो चलता है,\nजीवन उसका फलता है।\nचट्टान पर जिसका घर बना हो,\nवह कभी न डगमगाता है।",
+      "lyricsEn": "Chorus:\nCome together and extol the Lord,\nLift His victory song in one voice.\nFor He is good and His mercy endures;\nBow down humbly before Him.\n\n1.\nCome, all peoples of every place,\nEnter His gates with gladness.\nBringing an offering of thanksgiving,\nSing songs within His courts.\n\n2.\nHe has done marvelous deeds;\nHighest of all is the name of Jesus.\nHe drives away every sickness and fear,\nAnd brings rest to broken hearts.\n\n3.\nWhoever walks upon His Word\nLives a life that bears rich fruit.\nThe house built firmly upon the Rock\nWill never shake or fall."
+    },
+    {
+      "id": "aradhana-005",
+      "number": 5,
+      "category": "prayer",
+      "titleHi": "तेरे चरणों में मिली है शांति",
+      "titleEn": "Peace Is Found at Your Feet",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "यूहन्ना 14:27 / John 14:27",
+      "lyricsHi": "कोरस:\nतेरे चरणों में मिली है शांति,\nतेरी बाहों में मिला विश्राम।\nजग की चिंता सब भुलाकर,\nमैं लूँ बस तेरा मीठा नाम।\n\n1.\nमन जब बेचैन और व्याकुल हो,\nकोई रास्ता न दिखाई दे;\nतेरे आगे झुकते ही प्रभु,\nआत्मा को नई रोशनी दे।\n\n2.\nआँसू पोंछने वाला तू ही है,\nहर प्रार्थना सुनने वाला तू।\nमेरी छोटी-सी इस अर्ज़ी को,\nप्रेम से अपनाने वाला तू।\n\n3.\nतेरे बिना सब व्यर्थ है जग में,\nतेरे संग हर दिन स्वर्ग समान।\nमेरा जीवन तेरे हाथ में है,\nरख लेना सदा अपनी पहचान।",
+      "lyricsEn": "Chorus:\nPeace is found at Your feet,\nRest is found within Your arms.\nForgetting all the worries of the world,\nI gently call Your sweet name.\n\n1.\nWhen the heart feels restless and anxious\nAnd no way forward seems clear,\nThe moment I bow before You, Lord,\nYou shine fresh light into my soul.\n\n2.\nYou alone wipe away our tears,\nYou alone hear every prayer.\nEven this humble plea of mine\nYou receive with tender love.\n\n3.\nApart from You all else is empty;\nWith You each day is filled with heaven's peace.\nMy life rests safely in Your hands;\nKeep me forever marked as Yours."
+    },
+    {
+      "id": "aradhana-006",
+      "number": 6,
+      "category": "spirit",
+      "titleHi": "पवित्र आत्मा हमें भर दे",
+      "titleEn": "Holy Spirit, Fill Us Anew",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "गलतियों 5:22 / Galatians 5:22",
+      "lyricsHi": "कोरस:\nपवित्र आत्मा हमें भर दे,\nअपनी ज्योति से रोशन कर दे।\nप्रेम, आनंद और शांति का फल,\nहमारे हर दिल में पैदा कर दे।\n\n1.\nहम झुकते हैं तेरे सामने प्रभु,\nनया अभिषेक हमें आज दे।\nतेरे वचन को समझने की,\nसच्ची बुद्धि और शक्ति दे।\n\n2.\nजहाँ निराशा और दुःख भरा हो,\nवहाँ आशा का दीपक जलाएँ।\nतेरे सहारे चलकर हम सब,\nदूसरों के काम सदा आएँ।\n\n3.\nहृदय शुद्ध कर, मन को शांत कर,\nअपनी ही राहों पर ले चल।\nजब तक रहे सांस इस देह में,\nतेरी सेवा हो हर एक पल।",
+      "lyricsEn": "Chorus:\nHoly Spirit, fill us anew,\nMake us shine with Your radiant light.\nBring forth the fruit of love, joy, and peace\nInside every waiting heart.\n\n1.\nWe bow humbly before You, Lord;\nPour a fresh anointing upon us today.\nGrant us true wisdom and strength\nTo understand and obey Your Word.\n\n2.\nWherever despair and sorrow abide,\nLet us kindle a lamp of hope.\nWalking supported by Your grace,\nMay we always serve those in need.\n\n3.\nPurify our hearts, quiet our minds,\nLead us along Your chosen path.\nAs long as breath remains in us,\nLet every moment honor You in service."
+    },
+    {
+      "id": "aradhana-007",
+      "number": 7,
+      "category": "cross",
+      "titleHi": "तेरे लहू की सामर्थ्य महान",
+      "titleEn": "Mighty Is the Power of Your Blood",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "1 यूहन्ना 1:7 / 1 John 1:7",
+      "lyricsHi": "कोरस:\nतेरे लहू की सामर्थ्य महान,\nजिसने बचाया हर इंसान।\nक्रूस पर तूने चुकाई कीमत,\nदे दिया हमें अनंत जीवनदान।\n\n1.\nहम तो भटके थे पाप की राह पर,\nन थी कोई आशा, न कोई सहारा;\nयीशु तूने जान देकर अपनी,\nकर दिया उज्ज्वल जीवन हमारा।\n\n2.\nक्रूस ही मेरी पहचान है प्रभु,\nक्रूस ही मेरा गौरव है।\nउस महान बलिदान के आगे,\nझुकता हर एक मानव है।\n\n3.\nधन्य है तू, हे मेमने परमेश्वर के,\nसदा तेरी महिमा गाते रहें।\nतेरे पवित्र लहू की छाया में,\nनिर्भय होकर आगे बढ़ें।",
+      "lyricsEn": "Chorus:\nMighty is the power of Your blood,\nWhich saved every soul who believes.\nOn the cross You paid the full price,\nGiving us the gift of eternal life.\n\n1.\nWe had strayed along paths of sin,\nWithout hope and without a guide;\nJesus, by giving Your own life,\nYou made our lives bright and new.\n\n2.\nThe cross is my identity, Lord;\nThe cross is my greatest honor.\nBefore that matchless sacrifice,\nEvery human heart bows low.\n\n3.\nWorthy are You, Lamb of God;\nMay we forever sing Your glory.\nUnder the shelter of Your cleansing grace,\nWe step forward without fear."
+    },
+    {
+      "id": "aradhana-008",
+      "number": 8,
+      "category": "praise",
+      "titleHi": "यीशु नाम सबसे मीठा है",
+      "titleEn": "Sweetest Is the Name of Jesus",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "फिलिप्पियों 2:9 / Philippians 2:9",
+      "lyricsHi": "कोरस:\nयीशु नाम सबसे मीठा है,\nयीशु नाम सबसे ऊँचा है।\nइस नाम में चंगाई और मुक्ति,\nइस नाम में सच्चा सुख बसा है।\n\n1.\nअंधियारे में नाम ये सूरज,\nथके मन का ये सहारा है।\nजब कोई द्वार न खुले कहीं,\nयीशु ही सच्चा किनारा है।\n\n2.\nरोगी चंगे हों इस नाम से,\nटूटे मन फिर जुड़ जाते हैं।\nभयभीत दिलों को मिलती हिम्मत,\nआँसू खुशी बन जाते हैं।\n\n3.\nसुबह हो या शाम मेरे होठों पर,\nयही एक नाम रहेगा सदा।\nमेरा प्रभु, मेरा उद्धारकर्ता,\nसबसे न्यारा, सबसे भला।",
+      "lyricsEn": "Chorus:\nSweetest is the name of Jesus,\nHighest is the name of Jesus.\nIn this name is healing and freedom;\nIn this name dwells lasting joy.\n\n1.\nIn darkness this name is the sunrise;\nTo weary souls it is steadfast help.\nWhen no other door opens anywhere,\nJesus alone is our safe shore.\n\n2.\nThrough His name the sick find comfort,\nAnd broken hearts are mended again.\nFearful spirits receive fresh courage,\nAnd tears are turned into joy.\n\n3.\nMorning or evening, upon my lips\nThis one name shall forever stay:\nMy Lord and my Redeemer,\nMost precious and most good."
+    },
+    {
+      "id": "aradhana-009",
+      "number": 9,
+      "category": "grace",
+      "titleHi": "चट्टान पर मेरा जीवन खड़ा है",
+      "titleEn": "My Life Stands on the Solid Rock",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "भजन संहिता 18:2 / Psalm 18:2",
+      "lyricsHi": "कोरस:\nचट्टान पर मेरा जीवन खड़ा है,\nयीशु ही मेरी पक्की नींव है।\nचाहे आँधी आए या लहरें उठें,\nमेरा भरोसा तुझ पर अटल है।\n\n1.\nरेत पर बने घर गिर जाते हैं,\nपर तेरे वचन पर जो टिकता है;\nहर परीक्षा में वह संभलता है,\nहर संघर्ष से पार निकलता है।\n\n2.\nतू मेरा गढ़, तू मेरी ढाल,\nतू मेरे जीवन का सच्चा उजाल।\nडरने की अब कोई बात नहीं,\nक्योंकि हर कदम तू मेरे साथ है।\n\n3.\nजो आज है, जो कल था, वही सदा है,\nतेरा वचन कभी न बदलता है।\nमेरे गीत में, मेरे हर निर्णय में,\nबस तेरा ही नाम झलकता है।",
+      "lyricsEn": "Chorus:\nMy life stands upon the solid Rock;\nJesus alone is my firm foundation.\nThough fierce winds blow and waves rise high,\nMy trust in You remains unshaken.\n\n1.\nHouses built on sand will fall away,\nYet whoever stands upon Your Word\nIs upheld through every trial\nAnd comes safely through every storm.\n\n2.\nYou are my fortress, You are my shield,\nThe true light illuminating my path.\nThere is no longer reason to fear,\nFor You walk beside me every step.\n\n3.\nThe same yesterday, today, and forever,\nYour promise never changes.\nIn my songs and every choice I make,\nMay Your name shine clearly."
+    },
+    {
+      "id": "aradhana-010",
+      "number": 10,
+      "category": "easter",
+      "titleHi": "विजयी राजा यीशु आया है",
+      "titleEn": "The Risen King Has Conquered",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "1 कुरिन्थियों 15:57 / 1 Corinthians 15:57",
+      "lyricsHi": "कोरस:\nविजयी राजा यीशु आया है,\nमृत्यु पर उसने जीत पाई है।\nहल्लेलूयाह गाएँ सब मिलकर,\nनई सुबह आज फिर आई है।\n\n1.\nपत्थर हटा और कब्र हुई खाली,\nदुःख की रात अब बीत गई।\nआशा का नया सूरज चमका,\nविश्वास की जोत फिर जाग उठी।\n\n2.\nवह जीवित है और हमारे संग है,\nहर कदम पर वही अगुवा है।\nउसके कारण अब जीवन में,\nअनंत आनंद और भरोसा है।\n\n3.\nधन्य है परमेश्वर जिसने हमें,\nमसीह में पूरी विजय दी है।\nजय-जयकार हो उस राजा की,\nजिसने सबके लिए नई राह की है।",
+      "lyricsEn": "Chorus:\nThe victorious King Jesus has triumphed;\nHe has conquered death forever!\nSing Hallelujah all together,\nFor a glorious new morning has dawned.\n\n1.\nThe stone was rolled away and the tomb is empty;\nThe long night of sorrow has ended.\nA new sun of hope shines brightly,\nAnd the flame of faith burns anew.\n\n2.\nHe is alive and walks beside us,\nLeading us onward at every step.\nBecause of Him our lives are filled\nWith eternal joy and confidence.\n\n3.\nThanks be to God who has given us\nComplete victory through Christ.\nPraise and honor to the King\nWho opened a living way for all."
+    },
+    {
+      "id": "aradhana-011",
+      "number": 11,
+      "category": "christmas",
+      "titleHi": "आकाश में चमका आशा का तारा",
+      "titleEn": "A Star of Hope Shines in the Sky",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "यशायाह 9:6 / Isaiah 9:6",
+      "lyricsHi": "कोरस:\nआकाश में चमका आशा का तारा,\nजग में आया प्रभु प्यारा।\nशांति का राजकुमार जन्मा,\nमिट गया सब अंधियारा।\n\n1.\nअद्भुत युक्ति करने वाला,\nपराक्रमी परमेश्वर हमारा।\nगरीब चरनी में जन्म लिया,\nसबको दिया प्रेम अपारा।\n\n2.\nआओ मन के द्वार खोल दें,\nउसे आदर से घर बुलाएँ।\nक्रिसमस के इस पावन दिन पर,\nसबको खुशी और प्यार बाँटें।\n\n3.\nगाएँ स्वर्ग और धरती के गीत,\nसदा बनी रहे आपस में प्रीत।\nजिसका जन्म हुआ बैतलहम में,\nवही दिलाता सच्ची जीत।",
+      "lyricsEn": "Chorus:\nA star of hope shines bright in the sky;\nOur beloved Lord has come into the world.\nThe Prince of Peace is born,\nAnd every shadow of darkness is gone.\n\n1.\nWonderful Counselor, Mighty God,\nCreator and Savior of us all;\nBorn inside a humble manger,\nHe gave boundless love to everyone.\n\n2.\nLet us open wide the doors of our hearts\nAnd welcome Him with reverence.\nOn this blessed season of Christmas,\nLet us share kindness and joy with all.\n\n3.\nLet heaven and earth sing together,\nMay peace and love dwell among us.\nHe who was born in Bethlehem\nGives us true and lasting victory."
+    },
+    {
+      "id": "aradhana-012",
+      "number": 12,
+      "category": "fellowship",
+      "titleHi": "आशीषों की वर्षा हो प्रभु",
+      "titleEn": "Pour Out Showers of Blessing",
+      "author": "आराधना संग्रह · मूल रचना",
+      "scriptureRef": "गिनती 6:24-26 / Numbers 6:24-26",
+      "lyricsHi": "कोरस:\nआशीषों की वर्षा हो प्रभु,\nहमारे जीवन और परिवार पर।\nतेरे मुख का तेज चमके सदा,\nसारी कलीसिया और संसार पर।\n\n1.\nयहोवा तुझे आशीष दे और तेरी रक्षा करे,\nअपनी दया से तुझ पर सदा कृपा करे।\nतेरे घर-आँगन में शांति का वास हो,\nहर सुबह नई उम्मीदों के साथ हो।\n\n2.\nहम सब एक-दूसरे के लिए प्रार्थना करें,\nप्रेम और सेवा से जीवन को भरें।\nकोई न छूटे अकेला इस राह में,\nसब चलें मिलकर प्रभु की पनाह में।\n\n3.\nविदा लेते समय भी तेरा साथ रहे,\nतेरा अनुग्रह सदा हमारे पास रहे।\nआमीन, आमीन कहें सब मिलकर,\nसदा गुण गाएँ तेरे चरणों में झुककर।",
+      "lyricsEn": "Chorus:\nPour out showers of blessing, O Lord,\nUpon our lives and our families.\nLet the radiance of Your face shine always\nUpon the whole church and the world.\n\n1.\nMay the Lord bless you and keep you safe,\nAnd be gracious to you in tender mercy.\nMay peace abide within your home,\nAnd every morning rise with renewed hope.\n\n2.\nLet us keep praying for one another,\nFilling our lives with love and service.\nLet no one walk this road alone;\nMay all walk together under God's care.\n\n3.\nEven as we part, may Your presence go with us,\nAnd Your grace remain forever near.\nTogether we lift our voice in Amen,\nBowing humbly to sing Your praise."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "bookId": "bagheli",
+  "titleHi": "बघेली गीत माला",
+  "titleEn": "Bagheli Geetmala",
+  "version": "1.0",
+  "descriptionHi": "सेमरिया चर्च मिनिस्ट्री की बघेली बोली मसीही गीत माला — रीवा, सतना, सीधी और सेमरिया क्षेत्र के पारंपरिक स्वर में मूल आराधना, प्रार्थना एवं धन्यवाद गीत।",
+  "descriptionEn": "Original Bagheli dialect Christian devotional hymn collection from the Rewa-Semariya tradition, featuring praise, grace, prayer, and fellowship songs with English translations.",
+  "songs": [
+    {
+      "id": "bagheli-001",
+      "number": 1,
+      "category": "praise",
+      "titleHi": "जय जय यीशु राजा हमार",
+      "titleEn": "Glory to Jesus Our King",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "भजन संहिता 100 / Psalm 100",
+      "lyricsHi": "स्थायी:\nजय जय यीशु राजा हमार, होवे तोर महिमा अपार।\nमन मा बाजे आनंद बाजा, गाई सब मिल तोर जयकार।\n\n1.\nसुबह सँवारे तोर नाम लीन्ह, दिन भर तू संभारे हमका।\nराह कठिन जब आगे आवे, हाँथ धरे तू तारे हमका।\n\n2.\nमाटी के हम देहधारी, पापी जन के तू रखवाला।\nक्रूस पे अपना लहू बहाये, देय दीन्हें उजियाला।\n\n3.\nगाँव गली सब तोर गुण गावे, धरती अंबर गूंजे तोर नाम।\nबघेली बोली मा अरज हमार, सुन ले प्रभु तोहिका परनाम।\n\n4.\nहाथ जोड़ सब करत बिनती, अपन अनुग्रह सदा बरसाव।\nजीवन के हर एक घड़ी मा, अपन प्रेम से मन भराव।",
+      "lyricsEn": "Chorus:\nGlory, glory to Jesus our King, boundless is Your praise.\nJoyful music fills our hearts as we sing Your glory together.\n\n1.\nEach morning we call Your name, all day You keep us safe.\nWhen the road ahead grows hard, You hold our hand and lift us up.\n\n2.\nWe are fragile vessels of clay, yet You are the keeper of sinners.\nOn the cross You poured Your blood, giving us everlasting light.\n\n3.\nEvery village and lane sings Your praise, heaven and earth echo Your name.\nIn our Bagheli tongue we bring this prayer, receive our humble worship, Lord.\n\n4.\nWith folded hands we ask of You, shower Your grace upon us always.\nIn every moment of our lives, fill our hearts with Your love."
+    },
+    {
+      "id": "bagheli-002",
+      "number": 2,
+      "category": "grace",
+      "titleHi": "काहें घबराई मोर मनवा",
+      "titleEn": "Why Worry, O My Soul",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "मत्ती 11:28 / Matthew 11:28",
+      "lyricsHi": "स्थायी:\nकाहें घबराई मोर मनवा, यीशु संगे हई हरदम।\nबोझ भारी चाहे जेतना होवे, दूर करिहैं सब गम।\n\n1.\nदुःख के बदरिया जब छावे, नैन से आंसू ढरकी आवे।\nतब प्रभु के चरनन मा जाके, दिल के सारा दर्द सुनावे।\n\n2.\nदुनिया छोड़ दे तोर साथ भैया, भाई बंधु मुँह मोड़ि लेइहैं।\nपर यीशु अइसन मीत हमार, कबहु न तोहिका छोड़ि देइहैं।\n\n3.\nभूखे को रोटी, प्यासे को पानी, प्रभु के पास सब मिल जाई।\nविश्वास से जे पुकारी उनके, शांति उ मन मा आ जाई।\n\n4.\nतोहिका बुलावत प्रेम से प्रभु, काहें देर करत हस आवे मा।\nगले लगाइहैं यीशु दयालु, सुख पाबिहस उनके पाँव मा।",
+      "lyricsEn": "Chorus:\nWhy worry, O my soul, when Jesus is with you always?\nNo matter how heavy the burden, He will take away every sorrow.\n\n1.\nWhen clouds of grief gather overhead and tears fall from your eyes,\nGo humbly to the feet of the Lord and tell Him all your pain.\n\n2.\nEven if the world leaves your side and loved ones turn away,\nJesus is such a faithful friend who will never forsake you.\n\n3.\nBread for the hungry and water for the thirsty are all found in the Lord.\nWhoever calls on Him in faith will receive peace within the soul.\n\n4.\nThe Lord calls you lovingly, why delay in coming to Him?\nMerciful Jesus will embrace you, and you will find rest at His feet."
+    },
+    {
+      "id": "bagheli-003",
+      "number": 3,
+      "category": "prayer",
+      "titleHi": "सुन ले विनती दयानिधान",
+      "titleEn": "Hear Our Prayer, O Merciful Lord",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "भजन संहिता 121 / Psalm 121",
+      "lyricsHi": "स्थायी:\nसुन ले विनती दयानिधान, राख हमार तू पूरा ध्यान।\nभटके राही के तू सहाय, चरण शरण हम तोरे आय।\n\n1.\nखेत खलिहान घर अँगना, सब पर तोर आशीष रहे।\nबीमारी आंधी संकट आए, तोर हाथ से रक्षा रहे।\n\n2.\nलरिकन बुढ़वन सबका संभाल, सबका सही राह दिखाय।\nबुरे संगत से हमका बचा, नेक काम मा मन लगाय।\n\n3.\nजहाँ अँधियारा होत घनेरा, उहाँ दिया बनके चमकाव।\nटूटल मनवा के जोड़ि दे प्रभु, प्रेम के गीत नया सिखाव।\n\n4.\nमाँगत नहीं सोना चांदी, बस तोर नाम अमर रहे।\nहमार गाँव अउ परिवार मा, प्रभु तोर चैन सदा बहे।",
+      "lyricsEn": "Chorus:\nHear our prayer, O Lord of mercy, keep Your watchful care over us.\nYou are the helper of every wandering traveler; we come to Your feet.\n\n1.\nOver our fields, harvests, and courtyards, let Your blessing rest.\nWhen sickness, storms, or trouble come, let Your hand protect us.\n\n2.\nKeep children and elders alike in Your care, show everyone the right path.\nGuard us from harmful company and set our hearts on good works.\n\n3.\nWhere the darkness grows deep, shine there as our lamp.\nMend our broken hearts, O Lord, and teach us a new song of love.\n\n4.\nWe do not ask for gold or silver, only that Your name be honored.\nIn our village and our families, let Your peace forever flow."
+    },
+    {
+      "id": "bagheli-004",
+      "number": 4,
+      "category": "cross",
+      "titleHi": "कलवरी के क्रूस पे भैया",
+      "titleEn": "Upon the Cross of Calvary",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "यूहन्ना 3:16 / John 3:16",
+      "lyricsHi": "स्थायी:\nकलवरी के क्रूस पे भैया, यीशु जान दिहिन कुर्बान।\nबड़का प्रेम देख ले दुनिया, बचे सब पापी इंसान।\n\n1.\nकांटन के ताज सिर पे धारे, लहू बहिस अंग-अंग से।\nतबहुँ क्षमा मांगिन प्रभु, अपना दुःख भुलाय के मन से।\n\n2.\nअँधियारा छाय गवा जग मा, धरती कांपे देख बलिदान।\nजोन पाप हम सब के रहा, ओकर यीशु दिहिन दंड प्रमाण।\n\n3.\nहे मनवा अब काहें सोचेस, चल आ जा प्रभु के द्वार।\nखून से धोय के पाप सब तोर, कर देइहैं नया उध्दार।\n\n4.\nयीशु के बिन कवनो न तारे, ओही हई जीवन के राह।\nउनके नाम से होवे भलाई, ओही हई सच्चा पनाह।",
+      "lyricsEn": "Chorus:\nUpon the cross of Calvary, brother, Jesus gave His life as a sacrifice.\nBehold such great love, O world, that every sinner might be saved.\n\n1.\nA crown of thorns upon His head, His blood poured from every wound;\nYet the Lord asked forgiveness, forgetting His own pain.\n\n2.\nDarkness covered the earth and the ground trembled at His sacrifice.\nThe penalty of all our sins Jesus bore upon Himself.\n\n3.\nO soul, why do you still hesitate? Come now to the door of the Lord.\nWashing away all your sins by His blood, He grants new salvation.\n\n4.\nApart from Jesus none can save; He alone is the way of life.\nIn His name comes every blessing; He alone is our true refuge."
+    },
+    {
+      "id": "bagheli-005",
+      "number": 5,
+      "category": "easter",
+      "titleHi": "जी उठिन प्रभु यीशु हमार",
+      "titleEn": "Our Lord Jesus Has Risen",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "लूका 24:6 / Luke 24:6",
+      "lyricsHi": "स्थायी:\nजी उठिन प्रभु यीशु हमार, कबर टूट के भई खुली।\nगावा मंगल गीत सब भाई, हरियाली आज खुसी मिली।\n\n1.\nतीसरा दिन जब भोर भई, सूरज नवका किरण बिछाव।\nकबर के भीतर कोई न रहा, दूत स्वर्ग के बात सुनाव।\n\n2.\nमौत भी हार गई प्रभु आगे, अंधेरा भागि गवा दूर।\nजे विश्वास करत यीशु पे, उनका जीवन होय भरपूर।\n\n3.\nनाचो गावो ताली बजावो, घर घर बांटो ई संदेश।\nजिंदा प्रभु संगे चलत हई, मिटा देव सब क्लेश।\n\n4.\nहल्लेलूयाह जय हो प्रभु, अमर तोहरो नाम रहे।\nसदा जियत हस स्वर्ग मा राजा, तोहरो राज महान रहे।",
+      "lyricsEn": "Chorus:\nOur Lord Jesus has risen, the tomb is broken open!\nSing joyful songs together, every heart is filled with gladness today.\n\n1.\nAt dawn on the third day, the sun spread fresh morning rays.\nNo one remained inside the tomb; the angel proclaimed the good news.\n\n2.\nEven death was defeated before the Lord, and darkness fled far away.\nWhoever trusts in Jesus receives life in abundance.\n\n3.\nRejoice, sing, and clap your hands, share this message in every home.\nThe living Lord walks beside us and removes every sorrow.\n\n4.\nHallelujah, victory to the Lord! May Your name endure forever.\nYou reign alive in heaven, O King; great is Your kingdom."
+    },
+    {
+      "id": "bagheli-006",
+      "number": 6,
+      "category": "christmas",
+      "titleHi": "बेथलेहम मा जनमे यीशु",
+      "titleEn": "Jesus Is Born in Bethlehem",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "लूका 2:10-11 / Luke 2:10-11",
+      "lyricsHi": "स्थायी:\nबेथलेहम मा जनमे यीशु, चरनी मा चमके तारा।\nस्वर्गदूत सब गावत बधाइ, आय गवा तारनहारा।\n\n1.\nगड़ेरिया सब सुन के खबर, दौड़ि के दर्शन को आए।\nबालक यीशु के मुखड़ा देख, मन मा बड़ सुख पाए।\n\n2.\nपूरब से पंडित चल के आए, सोना लोबान गंधरस लाए।\nचरणन मा सब झुक के पूजे, शांति के राजा पाए।\n\n3.\nबघेली आंगन मा दिया जलाव, प्रेम से दिल सजाव।\nबैर विरोध भुलाय के भैया, खुशियन का गीत गाव।\n\n4.\nछोटा सा घर चाहे होवे हमार, मन मा यीशु जन्म लिहे।\nऊँचा नीचा सब एक भये, प्रभु सबको प्रेम दिहे।",
+      "lyricsEn": "Chorus:\nJesus is born in Bethlehem, a bright star shines above the manger.\nAll the angels sing glad tidings: the Savior has come!\n\n1.\nHearing the message, the shepherds hurried to behold Him.\nSeeing the face of baby Jesus, their hearts overflowed with joy.\n\n2.\nWise men traveled from the East bearing gold, frankincense, and myrrh.\nBowing low at His feet, they worshiped the Prince of Peace.\n\n3.\nLight a lamp in our Bagheli courtyards and adorn your heart with love.\nForgetting all bitterness, brothers, sing a song of joy.\n\n4.\nHowever humble our home may be, let Jesus be born within our hearts.\nGreat and small are made one, for the Lord loves us all."
+    },
+    {
+      "id": "bagheli-007",
+      "number": 7,
+      "category": "spirit",
+      "titleHi": "आव पवित्र आत्मा हमार",
+      "titleEn": "Come, Holy Spirit, Among Us",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "प्रेरितों के काम 2:4 / Acts 2:4",
+      "lyricsHi": "स्थायी:\nआव पवित्र आत्मा हमार, भर दे दिल मा उजियाला।\nसूख गवा मन के हरियाली, कर दे प्रभु मतवाला।\n\n1.\nजैसे बरखा सूखी धरती पे, हरियर रंग ले आवत हई।\nओइसे तोहरो पावन आत्मा, नवका जीवन लावत हई।\n\n2.\nकमज़ोर देही, कमजोर विश्वास, बिना तोरे कुछ नाहीं होय।\nशक्ति दे प्रभु खड़े रहे को, राह मा कबहु नाहीं रोय।\n\n3.\nसब मिलके एक मन होइ जाइ, झगड़ा तंटा दूर भगा।\nप्रेम दया अउ क्षमा के बिरवा, सब के दिल मा आके लगा।\n\n4.\nसत्य के राह पर हमका चला, वचन के दीप जलाय रख।\nहमार हर बोल तोर स्तुति होवे, सेवा के भाव जगाय रख।",
+      "lyricsEn": "Chorus:\nCome, Holy Spirit, fill our hearts with radiant light.\nRefresh the dry places of our souls and stir us with Your joy.\n\n1.\nAs monsoon rain brings fresh greenery to parched earth,\nSo Your Holy Spirit brings brand-new life within us.\n\n2.\nWeak is our body and weak our faith; without You nothing can stand.\nGive us strength to remain firm and never lose heart along the way.\n\n3.\nMake us all of one mind and chase away every strife.\nPlant the tree of love, mercy, and forgiveness inside every heart.\n\n4.\nLead us along the path of truth and keep the lamp of Your Word burning.\nLet every word we speak be praise to You, and awaken a spirit of service."
+    },
+    {
+      "id": "bagheli-008",
+      "number": 8,
+      "category": "psalm",
+      "titleHi": "यहोवा मोर चरवाहा हई",
+      "titleEn": "The Lord Is My Shepherd",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "भजन संहिता 23 / Psalm 23",
+      "lyricsHi": "स्थायी:\nयहोवा मोर चरवाहा हई, काहें की कमी न होई।\nहरी चराई मा बैठावैं, शांत पानी पिलावैं ओही।\n\n1.\nथक जावैं जब चल के जीवन मा, मनवा के प्राण जुड़ावैं।\nअपना नाम के खातिर प्रभु, धर्म के राह दिखावैं।\n\n2.\nमौत के गहरी घाटी आए, तइयो न मन डरावैं।\nतोर लाठी अउ सोंटा संगे, हर संकट मा बचावैं।\n\n3.\nबैरी जन के सामने बैठाय, थाली भर के भोजन देव।\nसिर पे तेल लगाय के दया से, कटोरा मोरा भराय देव।\n\n4.\nसच्चा सुख अउ करुणा तोहरो, जीवन भर संगे चली।\nसदा रहब हम प्रभु के घर मा, जहाँ प्रेम के फूल खिली।",
+      "lyricsEn": "Chorus:\nThe Lord is my Shepherd; I shall lack no good thing.\nHe makes me rest in green pastures and leads me beside quiet waters.\n\n1.\nWhen I grow weary on life's journey, He refreshes my soul.\nFor the sake of His name, He guides me in paths of righteousness.\n\n2.\nEven if I walk through death's deep valley, my heart will fear no evil;\nYour rod and staff stay with me and keep me safe in every trial.\n\n3.\nBefore those who oppose me, You prepare a bountiful table.\nYou anoint my head with mercy and cause my cup to overflow.\n\n4.\nSurely goodness and lovingkindness will follow me all the days of my life,\nAnd I will dwell forever in the house of the Lord, where love blooms."
+    },
+    {
+      "id": "bagheli-009",
+      "number": 9,
+      "category": "praise",
+      "titleHi": "धन्यवाद गाईं हम तोर",
+      "titleEn": "We Sing Thanksgiving to You",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "भजन संहिता 136:1 / Psalm 136:1",
+      "lyricsHi": "स्थायी:\nधन्यवाद गाईं हम तोर, तू हस दया के सागर।\nअपन बालक जानि के प्रभु, सब दुःख किए दूर अपार।\n\n1.\nअन-पानी अउ हवा उजाला, सब तोहिका देल खजाना।\nहर साँस मा तोहरो कृपा, केतनो करब गुणगाना।\n\n2.\nटूटे पांव के सहारा तू हस, अंधे के आँखी उजियारा।\nजेकर कोई न संगी जग मा, ओकर तू हस रखवाला।\n\n3.\nआव सब मिल ताली बजाईं, ढोलक मंजीरा साथ मा।\nजीवन अर्पण करीं प्रभु को, रख देव सब कुछ हाथ मा।\n\n4.\nजब तक साँस चले देह मा, तोहरो नाम जपित रहब।\nसुख होवे या आवे विपत्ति, तोहरे संगे हँसत रहब।",
+      "lyricsEn": "Chorus:\nWe sing thanksgiving to You, for You are an ocean of mercy.\nKnowing us as Your children, You lifted our deepest sorrows.\n\n1.\nFood, water, breath, and sunlight are all treasures You have given.\nYour grace fills every breath—how could we ever finish praising You?\n\n2.\nYou are the crutch for the weary and light for the blind.\nFor the one who has no companion in this world, You are the faithful protector.\n\n3.\nCome, let us clap together with dholak and cymbals in joyful praise.\nLet us offer our lives to the Lord and place everything in His hands.\n\n4.\nAs long as breath remains in this body, I will keep speaking Your name.\nIn joy or in hardship, I will walk smiling beside You."
+    },
+    {
+      "id": "bagheli-010",
+      "number": 10,
+      "category": "fellowship",
+      "titleHi": "सब मिल चलि संगति मा",
+      "titleEn": "Let Us Walk Together in Fellowship",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "भजन संहिता 133:1 / Psalm 133:1",
+      "lyricsHi": "स्थायी:\nसब मिल चलि संगति मा, प्रेम के डोरी बांध के।\nएक पिता के बालक सब हम, भेदभाव सब छाँड़ के।\n\n1.\nअपन दुःख सब बाँटि लेईं, सुख मा सब मिल हँसीं।\nप्रभु यीशु के पावन मंदिर, दिल मा सबके बसीं।\n\n2.\nऊँच नीच न कोइ रही अब, सब बराबर भाई बहिन।\nहाथ बंटावैं सेवा मा हम, बीती सुख से हर दिन।\n\n3.\nकहीं कोइ रूठे होवे त, प्रेम से जाइ मनाईं।\nमाफ़ी मांगीं माफ़ी देईं, दिल के बोझ हटाईं।\n\n4.\nबढ़त रहे ई चर्च हमार, सच्ची संगति फूले फले।\nप्रभु के वचन के रोशनी मा, गाँव सेमरिया आगे चले।",
+      "lyricsEn": "Chorus:\nLet us walk together in fellowship, bound by cords of love.\nWe are all children of one Father—let us set aside every division.\n\n1.\nLet us share each other's burdens and smile together in joy.\nMay the pure temple of Lord Jesus dwell inside every heart.\n\n2.\nThere is no high or low among us—all are equal brothers and sisters.\nLet us lend our hands in service and spend each day in peace.\n\n3.\nIf anyone feels hurt or distant, let us go gently and reconcile.\nLet us ask forgiveness, offer forgiveness, and lift heavy weights from the heart.\n\n4.\nMay our church keep growing and true fellowship bloom and bear fruit.\nIn the light of God's Word, may our Semariya community move forward together."
+    },
+    {
+      "id": "bagheli-011",
+      "number": 11,
+      "category": "prayer",
+      "titleHi": "साँझ ढले प्रभु तोहिका सुमिरन",
+      "titleEn": "At Evening We Remember You, Lord",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "भजन संहिता 4:8 / Psalm 4:8",
+      "lyricsHi": "स्थायी:\nसाँझ ढले प्रभु तोहिका सुमिरन, दिन भर के सब भूल क्षमा कर।\nराति भर के रक्षक तू बन जा, अपन छत्रछाया हम पे धर।\n\n1.\nजाने अनजाने जो भूल भई, बोल चाल या सोच विचार मा।\nशुद्ध कर दे मन हमरो स्वामी, राख अपन सच्चा प्यार मा।\n\n2.\nघाम अउ छाँव दिन बीत गवा, तू हरदम साथ निभाए।\nजब आँख मुंदै आराम मिलै, सुख की नींद तू हमका लाए।\n\n3.\nकल की चिंता काहे करब हम, कल भी तोहरे हाथ मा हई।\nभोर भये फिर गाईं स्तुति, जीवन तोहरे साथ मा हई।\n\n4.\nघर के हर एक जन सुरक्षित, तोर दूत पहरा देत रहें।\nसपना मा भी नाम तोहार, शांत चैन मन मा बहे।",
+      "lyricsEn": "Chorus:\nAs evening falls we remember You, Lord; forgive every mistake of the day.\nBe our guardian through the night and spread Your shelter over us.\n\n1.\nWhatever wrong we did knowingly or unknowingly in word, deed, or thought,\nCleanse our hearts, O Master, and keep us within Your true love.\n\n2.\nThrough sun and shade the day has passed, and You stayed faithful beside us.\nWhen our eyes close for rest, grant us peaceful sleep.\n\n3.\nWhy worry about tomorrow when tomorrow is also in Your hands?\nAt daybreak we will sing praise again, for our lives belong with You.\n\n4.\nKeep every member of our household safe; let Your angels stand watch.\nEven in rest may Your name linger, and peace flow gently through our minds."
+    },
+    {
+      "id": "bagheli-012",
+      "number": 12,
+      "category": "grace",
+      "titleHi": "तू ही सहारा मोरे यीशु",
+      "titleEn": "You Alone Are My Support, Jesus",
+      "author": "बघेली गीत माला · मूल रचना",
+      "scriptureRef": "यशायाह 41:10 / Isaiah 41:10",
+      "lyricsHi": "स्थायी:\nतू ही सहारा मोरे यीशु, बिना तोरे जग सूना लागे।\nनाम जपत ही तोहरो स्वामी, हर डर चिंता दूर भागे।\n\n1.\nतूफान आवे जीवन नइया मा, पतवार थाम तू संभाले।\nअंधियारी रात के लहरन से, तू ही किनारा दिखा ले।\n\n2.\nजग के वैभव छन भर के हई, प्रेम तोहार सदा अमर रहे।\nतोरे चरण मा सुख जो पावे, कोइ न कष्ट ओका डरे।\n\n3.\nकाँपा जब मनवा कमजोरी से, फुसफुसाय तू धीरज दे।\n\"मत डर बेटा मैं संगे हूँ\", यही वचन जीवन भर दे।\n\n4.\nतोर बिना न हमरो ठिकाना, तूही पिता तूही महतारी।\nजीवन नाव सौंप दिहिन तोहिका, हो जा प्रभु पार उतारी।",
+      "lyricsEn": "Chorus:\nYou alone are my support, Jesus; without You the world feels empty.\nThe moment I speak Your name, Master, every fear and worry flees.\n\n1.\nWhen storms strike the boat of my life, You hold the oar and steady it.\nThrough waves in the dark night, You show the safe shore.\n\n2.\nWorldly riches last only a moment, yet Your love remains forever.\nNo hardship can terrify the soul that finds peace at Your feet.\n\n3.\nWhen my heart trembles in weakness, You whisper courage to me:\n\"Do not fear, child, I am with you\"—that promise gives me life.\n\n4.\nApart from You I have no shelter; You care for me as a loving parent.\nI surrender the boat of my life to You—carry me safely across, Lord."
+    }
+  ]
+}

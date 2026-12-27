@@ -1,0 +1,142 @@
+{
+  "bookId": "bhajan",
+  "titleHi": "संध्या एवं भजन गीत",
+  "titleEn": "Devotional & Psalm Hymns",
+  "version": "1.0",
+  "descriptionHi": "प्रातः व संध्या प्रार्थना, भजन संहिता मनन और शांत भक्ति के लिए हिंदी एवं अंग्रेजी मसीही भजन संग्रह।",
+  "descriptionEn": "Quiet devotional hymns, morning and evening prayers, and Psalm meditations in Hindi & English.",
+  "songs": [
+    {
+      "id": "bhajan-001",
+      "number": 1,
+      "category": "psalm",
+      "titleHi": "हे मेरे प्राण यहोवा को धन्य कह",
+      "titleEn": "Bless the Lord, O My Soul",
+      "author": "भजन गीत संग्रह · भजन संहिता 103",
+      "scriptureRef": "भजन संहिता 103:1-4 / Psalm 103:1-4",
+      "lyricsHi": "स्थायी:\nहे मेरे प्राण यहोवा को धन्य कह,\nमेरे भीतर जो कुछ है उसके पवित्र नाम को धन्य कह।\nउसका एक भी उपकार कभी न भूल,\nजिसने दी है तुझे करुणा अमूल।\n\n1.\nवही तेरे सारे अधर्मों को क्षमा करता है,\nवही तेरे सब रोगों को चंगा करता है।\nवही तेरे प्राण को नाश होने से बचाता है,\nदया और करुणा का मुकुट तुझे पहनाता है।\n\n2.\nजैसे माता-पिता अपनी संतान पर दया करते हैं,\nवैसे ही प्रभु अपने भक्तों से प्रेम करते हैं।\nजैसे पूर्व पश्चिम से दूर है अनंत,\nवैसे ही दूर करता है हमारे दोष तुरंत।\n\n3.\nदिन-रात उसकी स्तुति हृदय से गाते रहें,\nउसकी विश्वासयोग्यता सदा याद रखें।\nधन्य हो तेरा नाम युगानुयुग स्वामी,\nतू ही है सबका सच्चा अंतर्यामी।",
+      "lyricsEn": "Chorus:\nBless the Lord, O my soul,\nAnd all that is within me, bless His holy name.\nNever forget even one of His benefits,\nWho has crowned you with priceless mercy.\n\n1.\nHe forgives all your iniquities,\nHe heals all your infirmities.\nHe redeems your life from the pit,\nAnd crowns you with tender love and compassion.\n\n2.\nAs a loving parent shows compassion to a child,\nSo the Lord shows mercy to those who revere Him.\nAs far as the east is from the west,\nSo far has He removed our transgressions.\n\n3.\nDay and night let our hearts sing His praise,\nRemembering His faithfulness always.\nBlessed be Your name from age to age, Lord;\nYou know the depths of every heart."
+    },
+    {
+      "id": "bhajan-002",
+      "number": 2,
+      "category": "prayer",
+      "titleHi": "मैं अपनी आँखें पर्वतों की ओर उठाऊँगा",
+      "titleEn": "I Lift My Eyes to the Hills",
+      "author": "भजन गीत संग्रह · भजन संहिता 121",
+      "scriptureRef": "भजन संहिता 121:1-8 / Psalm 121:1-8",
+      "lyricsHi": "स्थायी:\nमैं अपनी आँखें पर्वतों की ओर उठाऊँगा,\nमुझे सहायता कहाँ से आएगी?\nमेरी सहायता यहोवा की ओर से आती है,\nजिसने आकाश और पृथ्वी को बनाया है।\n\n1.\nवह तेरे पाँव को टलने न देगा,\nतेरा रक्षक कभी न ऊँघेगा।\nइस्राएल का रखवाला न सोता है,\nहर घड़ी तेरे संग चलता है।\n\n2.\nयहोवा तेरा रक्षक और तेरी छाया है,\nतेरी दाहिनी ओर उसका साया है।\nन दिन को धूप तुझे हानि पहुँचाए,\nन रात को चाँद तुझे डराए।\n\n3.\nतेरे आने और जाने की रक्षा करे,\nहर बुराई से तुझे दूर रखे।\nअब से लेकर अनंत काल तक,\nप्रभु तेरा सच्चा सहायक बने।",
+      "lyricsEn": "Chorus:\nI lift up my eyes to the hills—\nWhere does my help come from?\nMy help comes from the Lord,\nThe Maker of heaven and earth.\n\n1.\nHe will not let your foot slip;\nHe who watches over you will never slumber.\nIndeed, the Keeper of His people neither sleeps nor rests;\nHe walks with you at every hour.\n\n2.\nThe Lord watches over you and is your shade;\nHis protection stays at your right hand.\nThe sun will not harm you by day,\nNor the moon by night.\n\n3.\nHe will guard your coming and your going,\nKeeping you safe from every harm,\nBoth now and forevermore—\nThe Lord is your faithful helper."
+    },
+    {
+      "id": "bhajan-003",
+      "number": 3,
+      "category": "psalm",
+      "titleHi": "हे परमेश्वर मुझमें शुद्ध हृदय उत्पन्न कर",
+      "titleEn": "Create in Me a Clean Heart",
+      "author": "भजन गीत संग्रह · भजन संहिता 51",
+      "scriptureRef": "भजन संहिता 51:10-12 / Psalm 51:10-12",
+      "lyricsHi": "स्थायी:\nहे परमेश्वर, मुझमें शुद्ध हृदय उत्पन्न कर,\nऔर मेरे भीतर स्थिर आत्मा फिर से भर।\nमुझे अपने सामने से दूर न कर,\nअपनी पवित्र आत्मा मुझसे न ले।\n\n1.\nअपने उद्धार का आनंद मुझे फिर से दे,\nउदार और आज्ञाकारी मन मुझे दे।\nतब मैं भटके हुओं को तेरी राह सिखाऊँगा,\nऔर वे फिर तेरे पास लौट आएँगे।\n\n2.\nहे प्रभु मेरे होठों को खोल दे आज,\nमेरा मुख तेरे गुण गाए सदा।\nटूटा और नम्र हृदय तुझे भाता है,\nवही तेरी दया और शांति पाता है।\n\n3.\nअपनी करुणा के अनुसार मुझ पर दया कर,\nमेरे हर दाग को अपने अनुग्रह से धो कर,\nमुझको हिम से भी अधिक उजला बना,\nअपने प्रेम की छांव में सदा बसा।",
+      "lyricsEn": "Chorus:\nCreate in me a clean heart, O God,\nAnd renew a steadfast spirit within me.\nDo not cast me away from Your presence,\nOr take Your Holy Spirit from me.\n\n1.\nRestore to me the joy of Your salvation,\nAnd grant me a willing, obedient spirit.\nThen I will teach Your ways to those who wander,\nAnd they will turn back to You.\n\n2.\nOpen my lips, O Lord, today,\nAnd my mouth will declare Your praise.\nA broken and humble heart You never despise;\nThere Your mercy and peace reside.\n\n3.\nHave mercy on me according to Your unfailing love;\nWash away every stain by Your grace.\nMake my spirit clean and bright,\nAnd keep me always beneath Your love."
+    },
+    {
+      "id": "bhajan-004",
+      "number": 4,
+      "category": "prayer",
+      "titleHi": "संध्या प्रार्थना — मेरे संग रह प्रभु",
+      "titleEn": "Evening Prayer — Stay With Me, Lord",
+      "author": "भजन गीत संग्रह · मूल रचना",
+      "scriptureRef": "लूका 24:29 / Luke 24:29",
+      "lyricsHi": "स्थायी:\nसंध्या हुई है प्रभु, मेरे संग रह जा,\nअंधियारा बढ़ा है, अपनी ज्योति जगा।\nदिन भर की थकान तेरे चरणों में रख दूँ,\nतुझमें ही चैन पाकर शांत सो जाऊँ।\n\n1.\nसुबह से शाम तक तूने मुझे संभाला,\nहर छोटे-बड़े खतरे से बचा निकाला।\nतेरा धन्यवाद करूँ किन शब्दों में प्रभु,\nतू मेरा आसरा और सच्चा उजाला।\n\n2.\nअगर किसी का दिल दुखाया हो मैंने,\nतो क्षमा माँगता हूँ आज सच्चे मन से।\nहृदय में सबके प्रति प्रेम और दया दे,\nबैर की हर गांठ को धीरे से खोल दे।\n\n3.\nकल की भोर फिर तेरे नाम से हो,\nहर कदम मेरे संग तेरा हाथ हो।\nपरिवार के हर सदस्य पर पहरा देना,\nमीठी नींद और शांति सबको देना।",
+      "lyricsEn": "Chorus:\nEvening has come, Lord; stay close by my side.\nThe shadows lengthen—kindle Your light within.\nI lay down the weariness of the day at Your feet,\nAnd rest peacefully in Your care.\n\n1.\nFrom morning until evening You sustained me,\nKeeping me safe from dangers seen and unseen.\nWith what words could I thank You enough, Lord?\nYou are my shelter and true light.\n\n2.\nIf I have hurt any heart today,\nI ask forgiveness now with humility.\nFill my soul with love and mercy toward all,\nAnd untie every knot of bitterness.\n\n3.\nLet tomorrow's dawn begin with Your name,\nAnd let Your hand walk beside me every step.\nKeep watch over every member of our family,\nGranting sweet rest and quiet peace to all."
+    },
+    {
+      "id": "bhajan-005",
+      "number": 5,
+      "category": "psalm",
+      "titleHi": "परमप्रधान के छाए हुए स्थान में",
+      "titleEn": "In the Shelter of the Most High",
+      "author": "भजन गीत संग्रह · भजन संहिता 91",
+      "scriptureRef": "भजन संहिता 91:1-4 / Psalm 91:1-4",
+      "lyricsHi": "स्थायी:\nजो परमप्रधान के छाए हुए स्थान में बैठा रहे,\nवह सर्वशक्तिमान की छाया में ठिकाना पाएगा।\nमैं यहोवा से कहूँगा, तू मेरा शरणस्थान है,\nमेरा गढ़ और मेरा परमेश्वर जिस पर मैं भरोसा रखता हूँ।\n\n1.\nवह अपने पंखों से तुझे ढक लेगा,\nउसके नीचे तुझे सुरक्षित आश्रय मिलेगा।\nउसकी सच्चाई तेरी ढाल और कवच है,\nउसके साथ मन में सदा साहस है।\n\n2.\nन रात के भय से तू कभी डरेगा,\nन दिन के संकट से कभी हारेगा।\nक्योंकि उसने अपने दूतों को आज्ञा दी है,\nतेरे सब मार्गों पर रक्षा की ज़िम्मेदारी दी है।\n\n3.\nजब तू उसे पुकारेगा, वह उत्तर देगा,\nसंकट के समय तेरे संग खड़ा रहेगा।\nतुझे सम्मान और शांति से भर देगा,\nअपने उद्धार का दर्शन तुझे कराएगा।",
+      "lyricsEn": "Chorus:\nWhoever dwells in the shelter of the Most High\nWill rest in the shadow of the Almighty.\nI will say of the Lord, He is my refuge and fortress,\nMy God, in whom I place my trust.\n\n1.\nHe will cover you tenderly with His wings,\nAnd under them you will find safe refuge.\nHis faithfulness is your shield and rampart;\nWith Him your heart stays brave.\n\n2.\nYou will not fear the terror of night,\nNor lose heart in the troubles of day.\nFor He has given His angels charge concerning you,\nTo guard you in all your ways.\n\n3.\nWhen you call upon Him, He will answer you;\nHe will be with you in times of trouble.\nHe will fill you with honor and peace,\nAnd show you His salvation."
+    },
+    {
+      "id": "bhajan-006",
+      "number": 6,
+      "category": "grace",
+      "titleHi": "चुप रहो और जानो मैं ही परमेश्वर हूँ",
+      "titleEn": "Be Still and Know That I Am God",
+      "author": "भजन गीत संग्रह · भजन संहिता 46",
+      "scriptureRef": "भजन संहिता 46:1, 10 / Psalm 46:1, 10",
+      "lyricsHi": "स्थायी:\nशांत हो जा मेरे मन और इतना जान ले,\nमैं ही हूँ परमेश्वर, ये विश्वास मान ले।\nधरती की सब जातियों में महिमा होगी मेरी,\nहर शोर के बीच शांति भी होगी तेरी।\n\n1.\nपरमेश्वर हमारा शरणस्थान और बल है,\nसंकट में अति सहज मिलने वाला सहायक है।\nचाहे पहाड़ समुद्र में उलट भी जाएँ,\nहम निर्भय रहकर उसकी स्तुति गाएँ।\n\n2.\nएक नदी है जिसकी नहरें आनंद देती हैं,\nपरमप्रधान के भवन को वे पवित्र करती हैं।\nपरमेश्वर उसके बीच है, वह कभी न टलेगी,\nभोर होते ही प्रभु से सहायता मिलेगी।\n\n3.\nमन की सारी हलचल आज थमने दे,\nप्रभु के वचन की मधुर ध्वनि सुनने दे।\nअस्त्र-शस्त्र चिंता के नीचे रख दे,\nअपने जीवन की बागडोर प्रभु को दे।",
+      "lyricsEn": "Chorus:\nBe still, my soul, and know this truth:\nI alone am God—hold fast in faith.\nI will be honored among all nations,\nAnd even amidst the noise, My peace is yours.\n\n1.\nGod is our refuge and our strength,\nAn ever-present help in trouble.\nThough mountains fall into the heart of the sea,\nWe will stand fearless and sing His praise.\n\n2.\nThere is a river whose streams bring gladness,\nRefreshing the dwelling of the Most High.\nGod is within her; she will not fall;\nAt break of day He brings His help.\n\n3.\nLet every storm inside your mind grow quiet,\nAnd listen to the gentle voice of His Word.\nLay down the weapons of anxious striving,\nAnd place the reins of your life in His hands."
+    },
+    {
+      "id": "bhajan-007",
+      "number": 7,
+      "category": "psalm",
+      "titleHi": "यहोवा मेरी ज्योति और उद्धार है",
+      "titleEn": "The Lord Is My Light and Salvation",
+      "author": "भजन गीत संग्रह · भजन संहिता 27",
+      "scriptureRef": "भजन संहिता 27:1 / Psalm 27:1",
+      "lyricsHi": "स्थायी:\nयहोवा मेरी ज्योति और मेरा उद्धार है,\nमैं किस से डरूँ?\nयहोवा मेरे जीवन का दृढ़ गढ़ है,\nमैं किस से थरथराऊँ?\n\n1.\nमैंने एक ही बात यहोवा से माँगी है,\nजिसे मैं निरंतर ढूँढता रहूँगा:\nकि जीवन भर उसके भवन में वास करूँ,\nऔर उसकी मनोहरता को निहारता रहूँ।\n\n2.\nविपत्ति के दिन वह मुझे अपनी झोपड़ी में छुपाएगा,\nऊँची चट्टान पर मुझे खड़ा कराएगा।\nतब मेरा सिर चारों ओर ऊँचा होगा,\nऔर धन्यवाद के बलिदान का गीत गाऊँगा।\n\n3.\nधीरज रखकर यहोवा की बाट जोहता रह,\nतेरा हृदय दृढ़ और साहसी बना रहे।\nसचमुच मैं उसकी भलाई देखने पाऊँगा,\nजीवितों की भूमि में सदा आनंद मनाऊँगा।",
+      "lyricsEn": "Chorus:\nThe Lord is my light and my salvation—\nWhom shall I fear?\nThe Lord is the stronghold of my life—\nOf whom shall I be afraid?\n\n1.\nOne thing I have asked from the Lord,\nThis only do I seek:\nThat I may dwell in His house all my days,\nAnd gaze upon the beauty of His grace.\n\n2.\nIn the day of trouble He will keep me safe;\nHe will set me high upon a rock.\nThen my head will be lifted up,\nAnd I will sing sacrifices of thanksgiving.\n\n3.\nWait patiently for the Lord;\nBe strong and take heart.\nI remain confident I will see His goodness\nIn the land of the living."
+    },
+    {
+      "id": "bhajan-008",
+      "number": 8,
+      "category": "prayer",
+      "titleHi": "प्रातः वंदना — नया दिन तेरा उपहार",
+      "titleEn": "Morning Devotion — This New Day Is Your Gift",
+      "author": "भजन गीत संग्रह · मूल रचना",
+      "scriptureRef": "विलापगीत 3:22-23 / Lamentations 3:22-23",
+      "lyricsHi": "स्थायी:\nनया सवेरा तेरा उपहार है प्रभु,\nतेरी दया हर सुबह नई होती है।\nतेरी विश्वासयोग्यता महान है स्वामी,\nइसी से मेरी आत्मा को शक्ति मिलती है।\n\n1.\nजब मैंने आज अपनी आँखें खोलीं,\nसबसे पहले तेरा ही नाम लिया।\nमेरे काम, मेरे बोल और मेरे विचारों को,\nअपनी ही सच्चाई से आज सजा दिया।\n\n2.\nसड़क पर चलूँ या कार्यक्षेत्र में रहूँ,\nतेरी उपस्थिति मुझसे दूर न हो।\nमेरे हाथों से किसी को सुख मिले,\nकिसी के दुःख का कारण मैं कभी न हूँ।\n\n3.\nधन्य है यह दिन जो तूने बनाया है,\nमैं इसमें आनंदित और मगन रहूँगा।\nजो भी जिम्मेदारी मेरे हिस्से आई है,\nउसे पूरे प्रेम और ईमान से निभाऊँगा।",
+      "lyricsEn": "Chorus:\nThis new morning is Your gift, O Lord;\nYour mercies are fresh every dawn.\nGreat is Your faithfulness, Master;\nFrom it my spirit draws new strength.\n\n1.\nWhen I opened my eyes this morning,\nYour name was the very first upon my lips.\nAdorn my work, my words, and my thoughts\nWith Your own truth today.\n\n2.\nWhether walking on the road or working faithfully,\nMay Your presence never leave my side.\nLet my hands bring comfort to someone today,\nAnd let me never be the cause of another's sorrow.\n\n3.\nThis is the day that the Lord has made;\nI will rejoice and be glad in it.\nWhatever duty rests before me,\nI will fulfill it with love and honesty."
+    },
+    {
+      "id": "bhajan-009",
+      "number": 9,
+      "category": "fellowship",
+      "titleHi": "हे भाईयों देखो कितना अच्छा है",
+      "titleEn": "How Good and Pleasant Is Unity",
+      "author": "भजन गीत संग्रह · भजन संहिता 133",
+      "scriptureRef": "भजन संहिता 133:1-3 / Psalm 133:1-3",
+      "lyricsHi": "स्थायी:\nदेखो, यह कितना अच्छा और मनोहर है,\nकि भाई आपस में मिल-जुलकर रहें!\nएक-दूसरे के सुख-दुःख के साथी बनें,\nप्रभु के प्रेम की सुगंध बनकर बहें।\n\n1.\nयह उस अनमोल तेल के समान है,\nजो सबके जीवन को महका देता है।\nयह उस ताज़ी ओस की बूँदों जैसा है,\nजो सूखी धरा पर जीवन ला देता है।\n\n2.\nजहाँ एकता और सच्चा प्रेम बसता है,\nवहीं प्रभु अपनी आशीष की आज्ञा देता है।\nअनंत जीवन का सुंदर उपहार,\nवहीं कलीसिया में फलता और बढ़ता है।\n\n3.\nआओ सब मन से एक हो जाएँ,\nदीवारें नफ़रत की आज गिराएँ।\nमसीह के एक शरीर के अंग बनकर,\nदुनिया को सच्ची रोशनी दिखाएँ।",
+      "lyricsEn": "Chorus:\nBehold, how good and pleasant it is\nWhen brothers and sisters live in unity!\nSharing together in joy and sorrow,\nSpreading the fragrance of Christ's love.\n\n1.\nIt is like precious anointing oil\nThat brings beauty and grace to every life;\nIt is like fresh morning dew\nBringing renewal to thirsty ground.\n\n2.\nFor there, where unity and true love dwell,\nThe Lord commands His blessing—\nEven the precious gift of life forevermore,\nFlourishing within His church.\n\n3.\nCome, let us become one in heart,\nTearing down every wall of division.\nAs members of one body in Christ,\nLet us shine His true light into the world."
+    },
+    {
+      "id": "bhajan-010",
+      "number": 10,
+      "category": "psalm",
+      "titleHi": "जैसे हिरनी पानी के झरने को तरसती है",
+      "titleEn": "As the Deer Pants for the Water",
+      "author": "भजन गीत संग्रह · भजन संहिता 42",
+      "scriptureRef": "भजन संहिता 42:1-2 / Psalm 42:1-2",
+      "lyricsHi": "स्थायी:\nजैसे हिरनी पानी के झरनों को तरसती है,\nवैसे ही हे परमेश्वर, मेरा प्राण तुझे तरसता है।\nमेरा मन जीवित परमेश्वर का प्यासा है,\nतेरी संगति ही मेरी सच्ची आशा है।\n\n1.\nकब मैं आकर तेरे सम्मुख खड़ा होऊँगा,\nकब तेरे पवित्र भवन में गीत गाऊँगा?\nदुनिया के सारे सुख फीके लगते हैं,\nजब आँखें तेरी राह निहारती रहती हैं।\n\n2.\nहे मेरे प्राण तू क्यों निराश होता है?\nक्यों मेरे भीतर इतना व्याकुल रहता है?\nपरमेश्वर पर आशा रख, मैं फिर स्तुति गाऊँगा,\nवही मेरा उद्धारकर्ता है, मैं आनंद पाऊँगा।\n\n3.\nदिन में प्रभु अपनी करुणा भेजता है,\nरात को उसका गीत मेरे संग रहता है।\nमेरे जीवन के परमेश्वर से यही प्रार्थना है,\nमेरी हर साँस तेरी ही आराधना है।",
+      "lyricsEn": "Chorus:\nAs the deer pants for streams of water,\nSo my soul longs for You, O God.\nMy heart thirsts for the living God;\nYour presence is my truest hope.\n\n1.\nWhen shall I come and appear before You,\nSinging praises within Your sanctuary?\nAll passing comforts of the world fade away\nWhile my eyes look patiently for You.\n\n2.\nWhy are you downcast, O my soul?\nWhy so disturbed within me?\nPut your hope in God, for I will praise Him again—\nMy Savior and my God.\n\n3.\nBy day the Lord sends His unfailing love;\nAt night His song remains with me.\nThis is my prayer to the God of my life:\nLet every breath be worship to You."
+    },
+    {
+      "id": "bhajan-011",
+      "number": 11,
+      "category": "cross",
+      "titleHi": "दया के सागर हे यीशु प्यारे",
+      "titleEn": "Ocean of Mercy, Dear Jesus",
+      "author": "भजन गीत संग्रह · मूल रचना",
+      "scriptureRef": "इब्रानियों 4:16 / Hebrews 4:16",
+      "lyricsHi": "स्थायी:\nदया के सागर हे यीशु प्यारे,\nशरण में आया हूँ मैं तेरे सहारे।\nदीन-दुखियों का तू ही रखवाला,\nहर भटके को तूने गले से लगा लिया।\n\n1.\nजब मन का बोझ भारी पड़ जाता है,\nतेरा क्रूस मुझको धीरज दिलाता है।\nतूने भी सहा था अपमान और दर्द,\nइसलिए तू जानता है मेरा हर मर्ज़।\n\n2.\nतेरे अनुग्रह के सिंहासन पर आकर,\nमुझे मिलती है शांति सब कुछ पाकर।\nबिना डरे अपनी बातें तुझसे कहूँ,\nतेरी दया में हर पल सुरक्षित रहूँ।\n\n3.\nतेरा प्रेम कभी कम न होता है,\nतेरा दरवाज़ा सदा खुला रहता है।\nधन्य तेरा नाम हे मेरे स्वामी,\nतू ही है सबका सच्चा सलामी।",
+      "lyricsEn": "Chorus:\nOcean of mercy, dear Jesus,\nI come for shelter trusting in You.\nYou are the protector of the humble and weary;\nYou embrace every wandering soul.\n\n1.\nWhen the weight on my heart grows heavy,\nYour cross brings quiet strength to me.\nYou too endured suffering and sorrow,\nSo You truly understand every pain I feel.\n\n2.\nDrawing near to Your throne of grace,\nI find peace and timely mercy.\nWithout fear I speak openly to You,\nSafe within Your compassion every moment.\n\n3.\nYour love never runs dry,\nAnd Your door remains forever open.\nBlessed be Your name, O my Master,\nYou alone are worthy of honor."
+    },
+    {
+      "id": "bhajan-012",
+      "number": 12,
+      "category": "prayer",
+      "titleHi": "तेरी इच्छा पूरी हो प्रभु",
+      "titleEn": "Your Will Be Done, O Lord",
+      "author": "भजन गीत संग्रह · मूल रचना",
+      "scriptureRef": "मत्ती 6:9-13 / Matthew 6:9-13",
+      "lyricsHi": "स्थायी:\nतेरी इच्छा पूरी हो प्रभु मेरे जीवन में,\nजैसी स्वर्ग में पूरी होती है हर क्षण में।\nमैं अपना मार्ग तुझे सौंपता हूँ आज,\nले चल जहाँ भी तुझे भाए मेरे राज।\n\n1.\nहे हमारे पिता जो स्वर्ग में विराजमान,\nतेरा नाम सदा पवित्र और महान।\nतेरा राज्य आए प्रेम और न्याय के संग,\nहम सबके दिलों में जगे तेरी उमंग।\n\n2.\nआज की रोटी हमें प्यार से देना,\nजरूरतमंद की थाली सदा भरी रखना।\nजैसे हमने क्षमा किया दूसरों को मन से,\nवैसे ही क्षमा करना हमारे हर दोष को।\n\n3.\nपरीक्षा से बचाकर हमें बुराई से छुड़ा,\nअपनी सच्चाई के मार्ग पर सदा चला।\nक्योंकि राज्य, पराक्रम और महिमा सदा,\nतेरी ही है प्रभु, आमीन सदा।",
+      "lyricsEn": "Chorus:\nYour will be done, O Lord, in my life,\nJust as it is done in heaven every moment.\nI surrender my plans to You today;\nLead me wherever pleases You, my King.\n\n1.\nOur Father who dwells in heaven,\nHallowed and exalted be Your name.\nMay Your kingdom come in love and justice,\nAwakening hope inside every heart.\n\n2.\nGive us today our daily bread,\nAnd keep the tables of the needy supplied.\nForgive us all our trespasses,\nAs we forgive from the heart those who wrong us.\n\n3.\nGuard us in testing and deliver us from evil;\nLead us always in the path of truth.\nFor Yours is the kingdom, the power, and the glory,\nForever and ever. Amen."
+    }
+  ]
+}

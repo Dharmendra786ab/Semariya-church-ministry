@@ -1,0 +1,700 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII searchable member profile used for friends directory and groups.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^SMR-[A-Z0-9]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["member", "pastor", "admin", "super_admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "deleted"] },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "onlineVisibility": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "memberCode", "fullName", "role", "status", "onlineVisibility", "createdAt", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private member account containing PII (owner or Admin/Pastor only).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberCode": { "type": "string", "minLength": 4, "maxLength": 24, "pattern": "^SMR-[A-Z0-9]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "mobile": { "type": "string", "maxLength": 25 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "role": { "type": "string", "enum": ["member", "pastor", "admin", "super_admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended", "deleted"] },
+        "preferredLang": { "type": "string", "enum": ["hi", "en"] },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "onlineVisibility": { "type": "boolean" },
+        "deletionRequested": { "type": "boolean" },
+        "deletionReason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "memberCode", "fullName", "address", "mobile", "email", "role", "status", "preferredLang", "onlineVisibility", "deletionRequested", "createdAt", "updatedAt"]
+    },
+    "UserRole": {
+      "title": "UserRole",
+      "description": "Authoritative RBAC role record managed strictly by Admin/Super Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["member", "pastor", "admin", "super_admin"] },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "role", "assignedBy", "updatedAt"]
+    },
+    "PrayerRequest": {
+      "title": "PrayerRequest",
+      "description": "Member prayer request with privacy flag, attachments, and pastor responses.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "mobile": { "type": "string", "maxLength": 25 },
+        "details": { "type": "string", "minLength": 3, "maxLength": 2500 },
+        "isPrivate": { "type": "boolean" },
+        "isEmergency": { "type": "boolean" },
+        "acceptedBy": { "type": "array" },
+        "reminderStopped": { "type": "boolean" },
+        "reminderStoppedBy": { "type": "string", "maxLength": 120 },
+        "reminderStoppedAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "praying", "answered"] },
+        "responseText": { "type": "string", "maxLength": 2000 },
+        "respondedBy": { "type": "string", "maxLength": 120 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "attachmentType": { "type": "string", "maxLength": 100 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "name", "details", "isPrivate", "status", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "DailyVerse": {
+      "title": "DailyVerse",
+      "description": "Bilingual daily Bible verse published by Admin/Pastor.",
+      "type": "object",
+      "properties": {
+        "referenceHi": { "type": "string", "maxLength": 120 },
+        "referenceEn": { "type": "string", "maxLength": 120 },
+        "textHi": { "type": "string", "maxLength": 1500 },
+        "textEn": { "type": "string", "maxLength": 1500 },
+        "noteHi": { "type": "string", "maxLength": 1000 },
+        "noteEn": { "type": "string", "maxLength": 1000 },
+        "date": { "type": "string", "maxLength": 20 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["referenceHi", "referenceEn", "textHi", "textEn", "date", "authorId", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "BibleBookmark": {
+      "title": "BibleBookmark",
+      "description": "Personal Bible bookmark and reading progress entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "bookId": { "type": "string", "maxLength": 64 },
+        "chapter": { "type": "number" },
+        "verse": { "type": "number" },
+        "note": { "type": "string", "maxLength": 500 },
+        "isContinueReading": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["ownerId", "bookId", "chapter", "verse", "createdAt"]
+    },
+    "BibleStudyNote": {
+      "title": "BibleStudyNote",
+      "description": "Personal Bible study note and verse highlight saved by a member.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "maxLength": 64 },
+        "bookNameHi": { "type": "string", "maxLength": 80 },
+        "bookNameEn": { "type": "string", "maxLength": 80 },
+        "chapter": { "type": "number" },
+        "verse": { "type": "number" },
+        "verseTextHi": { "type": "string", "maxLength": 1000 },
+        "verseTextEn": { "type": "string", "maxLength": 1000 },
+        "note": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "highlightColor": { "type": "string", "enum": ["none", "gold", "blue", "green"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "bookId", "bookNameHi", "bookNameEn", "chapter", "verse", "note", "highlightColor", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Connection request between two registered members.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "receiverId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "receiverName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["senderId", "receiverId", "senderName", "receiverName", "status", "createdAt", "updatedAt"]
+    },
+    "FellowshipGroup": {
+      "title": "FellowshipGroup",
+      "description": "Mitra Samuh community group.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "creatorId": { "type": "string", "maxLength": 128 },
+        "memberCount": { "type": "number" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "description", "creatorId", "memberCount", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "GroupMember": {
+      "title": "GroupMember",
+      "description": "Membership record inside a group.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "moderator", "member"] },
+        "joinedAt": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "role", "joinedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "1-to-1 or group chat thread.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "groupId": { "type": "string", "maxLength": 128 },
+        "creatorId": { "type": "string", "maxLength": 128 },
+        "adminIds": { "type": "array" },
+        "adminOnlyMessaging": { "type": "boolean" },
+        "participantIds": { "type": "array" },
+        "lastMessageText": { "type": "string", "maxLength": 300 },
+        "lastMessageAt": { "type": "string" },
+        "lastSenderId": { "type": "string", "maxLength": 128 },
+        "lastSenderName": { "type": "string", "maxLength": 120 },
+        "deletedBy": { "type": "array" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["type", "participantIds", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message supporting text, attachments, voice notes, video, PDF, documents, links, location, reply, forward, and soft-unsend for Super Admin recovery.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "text": { "type": "string", "maxLength": 3000 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "attachmentType": { "type": "string", "maxLength": 100 },
+        "locationLat": { "type": "number" },
+        "locationLng": { "type": "number" },
+        "locationLabel": { "type": "string", "maxLength": 200 },
+        "linkUrl": { "type": "string", "maxLength": 600 },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyToText": { "type": "string", "maxLength": 200 },
+        "forwarded": { "boolean": true },
+        "isDeleted": { "type": "boolean" },
+        "unsent": { "type": "boolean" },
+        "deletedAt": { "type": "string", "maxLength": 40 },
+        "deletedBy": { "type": "string", "maxLength": 128 },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["senderId", "senderName", "text", "isDeleted", "createdAt"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Online meeting supporting up to 100 participants with live room ID, Sabha broadcast mode, invitation metadata, and consent-based recording.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "scheduledDate": { "type": "string", "maxLength": 20 },
+        "scheduledTime": { "type": "string", "maxLength": 20 },
+        "hostId": { "type": "string", "maxLength": 128 },
+        "hostName": { "type": "string", "maxLength": 120 },
+        "roomCode": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["scheduled", "live", "ended"] },
+        "recordingAllowed": { "type": "boolean" },
+        "maxParticipants": { "type": "number" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "description", "scheduledDate", "scheduledTime", "hostId", "hostName", "roomCode", "status", "recordingAllowed", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "1-to-1 and group audio/video call log entry (up to 100 participants).",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "maxLength": 128 },
+        "callerId": { "type": "string", "maxLength": 128 },
+        "callerName": { "type": "string", "maxLength": 120 },
+        "calleeId": { "type": "string", "maxLength": 128 },
+        "calleeName": { "type": "string", "maxLength": 120 },
+        "participantIds": { "type": "array" },
+        "callType": { "type": "string", "enum": ["audio", "video", "group_audio", "group_video"] },
+        "status": { "type": "string", "enum": ["initiated", "ringing", "connected", "ended", "missed"] },
+        "durationSec": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["roomId", "callerId", "callerName", "callType", "status", "createdAt"]
+    },
+    "Sermon": {
+      "title": "Sermon",
+      "description": "Updesh sermon with text, photo, audio or video media.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "contentText": { "type": "string", "maxLength": 10000 },
+        "speaker": { "type": "string", "maxLength": 120 },
+        "sermonDate": { "type": "string", "maxLength": 20 },
+        "mediaUrl": { "type": "string", "maxLength": 600 },
+        "mediaType": { "type": "string", "enum": ["text", "image", "audio", "video"] },
+        "downloadAllowed": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "description", "speaker", "sermonDate", "mediaType", "downloadAllowed", "published", "authorId", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "BroadcastComment": {
+      "title": "BroadcastComment",
+      "description": "Live comment during church broadcast or sermon stream.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["authorId", "authorName", "text", "createdAt"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Dan (Donation) and Dashvansh (Tithing) financial record protected from unauthorized deletion.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["donation", "tithing"] },
+        "donorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "mobile": { "type": "string", "maxLength": 25 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["razorpay", "upi", "bank_transfer"] },
+        "transactionId": { "type": "string", "maxLength": 120 },
+        "proofUrl": { "type": "string", "maxLength": 600 },
+        "razorpayOrderId": { "type": "string", "maxLength": 120 },
+        "razorpayPaymentId": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "successful", "rejected", "failed"] },
+        "receiptNumber": { "type": "string", "maxLength": 64 },
+        "verifiedBy": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "kind", "donorName", "amount", "paymentMethod", "status", "receiptNumber", "createdAt", "updatedAt"]
+    },
+    "PaymentSetting": {
+      "title": "PaymentSetting",
+      "description": "Church bank account, IFSC, UPI ID, donation QR photo, and Admin-configured mobile payment contact.",
+      "type": "object",
+      "properties": {
+        "accountName": { "type": "string", "maxLength": 160 },
+        "accountHolderName": { "type": "string", "maxLength": 160 },
+        "bankName": { "type": "string", "maxLength": 160 },
+        "accountNumber": { "type": "string", "maxLength": 60 },
+        "ifscCode": { "type": "string", "maxLength": 20 },
+        "branchName": { "type": "string", "maxLength": 160 },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "qrImageUrl": { "type": "string", "maxLength": 600 },
+        "paymentContactName": { "type": "string", "maxLength": 120 },
+        "paymentMobile": { "type": "string", "maxLength": 25 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["accountName", "bankName", "accountNumber", "ifscCode", "upiId", "updatedAt"]
+    },
+    "ChurchEvent": {
+      "title": "ChurchEvent",
+      "description": "Scheduled church event with location and attendance tracking.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "eventDate": { "type": "string", "maxLength": 20 },
+        "eventTime": { "type": "string", "maxLength": 20 },
+        "location": { "type": "string", "maxLength": 200 },
+        "creatorId": { "type": "string", "maxLength": 128 },
+        "attendanceCount": { "type": "number" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "description", "eventDate", "eventTime", "location", "creatorId", "attendanceCount", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Member check-in attendance record for a church event.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["present", "absent", "excused"] },
+        "markedBy": { "type": "string", "maxLength": 128 },
+        "markedAt": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "status", "markedBy", "markedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Announcement or system notification with rich full details, privacy scoping, and per-user dismissal.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["announcement", "meeting", "sermon", "verse", "event", "prayer", "donation", "samajseva"] },
+        "targetUserId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "isPrivate": { "type": "boolean" },
+        "sourceType": { "type": "string", "enum": ["announcement", "event", "prayer", "donation", "sermon", "meeting", "verse", "samajseva"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "fullDetails": { "type": "string", "maxLength": 4000 },
+        "attachmentUrl": { "type": "string", "maxLength": 600 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "attachmentType": { "type": "string", "maxLength": 100 },
+        "metaPrimary": { "type": "string", "maxLength": 240 },
+        "metaSecondary": { "type": "string", "maxLength": 300 },
+        "readBy": { "type": "array" },
+        "dismissedBy": { "type": "array" },
+        "isEmergency": { "type": "boolean" },
+        "acceptedBy": { "type": "array" },
+        "reminderStopped": { "type": "boolean" },
+        "reminderStoppedBy": { "type": "string", "maxLength": 120 },
+        "reminderStoppedAt": { "type": "string" },
+        "isDeleted": { "type": "boolean" },
+        "updatedAt": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "message", "category", "authorId", "isDeleted", "createdAt"]
+    },
+    "SupportRequest": {
+      "title": "SupportRequest",
+      "description": "Help, feedback, or complaint submitted to Admin/Pastor.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "memberName": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminResponse": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "memberName", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Member block or abuse report for Admin review.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["user", "message", "prayer", "group"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 1000 },
+        "attachments": { "type": "array" },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Audit log of important administrative and system actions.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "action": { "type": "string", "maxLength": 100 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["actorId", "actorName", "action", "entityType", "entityId", "summary", "createdAt"]
+    },
+    "RecycleBinItem": {
+      "title": "RecycleBinItem",
+      "description": "Metadata pointer for soft-deleted recoverable content.",
+      "type": "object",
+      "properties": {
+        "collectionName": { "type": "string", "maxLength": 80 },
+        "docId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "deletedBy": { "type": "string", "maxLength": 128 },
+        "deletedByName": { "type": "string", "maxLength": 120 },
+        "deletedAt": { "type": "string" }
+      },
+      "required": ["collectionName", "docId", "title", "deletedBy", "deletedByName", "deletedAt"]
+    },
+    "SamajSevaEntry": {
+      "title": "SamajSevaEntry",
+      "description": "Community service record with contact details, date, full description, and multiple attached photos, videos, and files.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["food", "education", "health", "clothing", "relief", "other"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "mobile": { "type": "string", "maxLength": 25 },
+        "serviceDate": { "type": "string", "maxLength": 20 },
+        "beneficiaries": { "type": "number" },
+        "details": { "type": "string", "minLength": 3, "maxLength": 4000 },
+        "attachments": { "type": "array" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "title", "category", "name", "serviceDate", "details", "attachments", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "MinistryInfo": {
+      "title": "MinistryInfo",
+      "description": "Public Semariya Church Ministry profile with contact email, phone, address, worship timings, and ministry story editable by admins.",
+      "type": "object",
+      "properties": {
+        "ministryName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 500 },
+        "pastorName": { "type": "string", "maxLength": 120 },
+        "worshipTimings": { "type": "string", "maxLength": 500 },
+        "aboutText": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ministryName", "contactEmail", "contactPhone", "address", "aboutText", "updatedAt"]
+    },
+    "MinistryGalleryPhoto": {
+      "title": "MinistryGalleryPhoto",
+      "description": "Official photo gallery entry inside the About Ministry section, persisted in Firestore and backed by StoredFile media.",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["imageUrl", "fileName", "mimeType", "authorId", "authorName", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "MasihiGeet": {
+      "title": "MasihiGeet",
+      "description": "Custom bilingual Hindi, Bagheli, and English Christian hymn or song added directly to any Masihi Geet book.",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string", "enum": ["masihi", "bagheli", "aradhana", "bhajan", "ccf", "hindi_worship", "kailbari", "christian", "madhur", "ajadi"] },
+        "number": { "type": "number" },
+        "category": { "type": "string", "enum": ["praise", "grace", "prayer", "cross", "easter", "christmas", "spirit", "psalm", "fellowship", "other"] },
+        "titleHi": { "type": "string", "maxLength": 160 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "credit": { "type": "string", "maxLength": 160 },
+        "scriptureRef": { "type": "string", "maxLength": 160 },
+        "lyricsHi": { "type": "string", "maxLength": 10000 },
+        "lyricsEn": { "type": "string", "maxLength": 10000 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "replacesBuiltInId": { "type": "string", "maxLength": 128 },
+        "hiddenBuiltIn": { "type": "boolean" },
+        "isDeleted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["number", "category", "titleHi", "titleEn", "lyricsHi", "lyricsEn", "authorId", "authorName", "isDeleted", "createdAt", "updatedAt"]
+    },
+    "GeetFavorite": {
+      "title": "GeetFavorite",
+      "description": "Personal favorite song saved by a member from any installed or custom hymnbook.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "songId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookId": { "type": "string", "enum": ["masihi", "bagheli", "aradhana", "bhajan", "ccf", "hindi_worship", "kailbari", "christian", "madhur", "ajadi"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["ownerId", "songId", "bookId", "createdAt"]
+    },
+    "StoredFile": {
+      "title": "StoredFile",
+      "description": "Persistent media metadata and inline thumbnail stored in Firestore so uploaded photos, videos, files, QR codes, and profile pictures survive server restarts.",
+      "type": "object",
+      "properties": {
+        "fileId": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "size": { "type": "number" },
+        "chunkCount": { "type": "number" },
+        "thumbnailDataUrl": { "type": "string", "maxLength": 80000 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["fileId", "ownerId", "name", "mimeType", "size", "chunkCount", "createdAt"]
+    },
+    "StoredFileChunk": {
+      "title": "StoredFileChunk",
+      "description": "Base64 data chunk for persistent media files stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "index": { "type": "number" },
+        "data": { "type": "string", "minLength": 1, "maxLength": 750000 }
+      },
+      "required": ["ownerId", "index", "data"]
+    },
+    "PushSubscription": {
+      "title": "PushSubscription",
+      "description": "Strictly owner-scoped Web Push device subscription backed up in Firestore so devices stay synced across server restarts for lock-screen calls, prayers, and 30s emergency reminders.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "endpoint": { "type": "string", "minLength": 12, "maxLength": 1200 },
+        "p256dh": { "type": "string", "minLength": 10, "maxLength": 300 },
+        "auth": { "type": "string", "minLength": 6, "maxLength": 200 },
+        "isPastorOrAdmin": { "type": "boolean" },
+        "vapidPublicKey": { "type": "string", "minLength": 20, "maxLength": 200 },
+        "deviceLabel": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["ownerId", "endpoint", "p256dh", "auth", "isPastorOrAdmin", "vapidPublicKey", "createdAt", "updatedAt"]
+    },
+    "LockdownConfig": {
+      "title": "LockdownConfig",
+      "description": "Minimal Super Admin-only lockdown toggle stored at appConfig/lockdown without any admin email or name.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "minLength": 10, "maxLength": 40 }
+      },
+      "required": ["enabled", "updatedAt"]
+    },
+    "UserLocation": {
+      "title": "UserLocation",
+      "description": "Real-time GPS coordinates published by a signed-in member for live map tracking and Super Admin assistance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "maxLength": 40 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "address": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "lat", "lng", "updatedAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Chat block relationship preventing direct messages, files, and calls between two users (even if they are accepted Mitra friends).",
+      "type": "object",
+      "properties": {
+        "blockerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "minLength": 10, "maxLength": 40 }
+      },
+      "required": ["blockerId", "blockedId", "createdAt"]
+    },
+    "PrivateContact": {
+      "title": "PrivateContact",
+      "description": "Strictly Admin-only contact mobile number stored separately from public/shared submissions (Prayer, Emergency, Dan/Dashvansh, Samaj Seva, etc.).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityType": { "type": "string", "enum": ["prayer", "donation", "samajseva", "event", "other"] },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mobile": { "type": "string", "minLength": 1, "maxLength": 25 },
+        "createdAt": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "updatedAt": { "type": "string", "minLength": 10, "maxLength": 40 }
+      },
+      "required": ["ownerId", "entityType", "entityId", "mobile", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{uid}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "Searchable non-PII member directory" },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserAccount" }, "description": "Private member account PII" },
+    "/userRoles/{uid}": { "schema": { "$ref": "#/entities/UserRole" }, "description": "Authoritative RBAC roles" },
+    "/prayerRequests/{requestId}": { "schema": { "$ref": "#/entities/PrayerRequest" }, "description": "Prayer requests and pastor responses" },
+    "/dailyVerses/{verseId}": { "schema": { "$ref": "#/entities/DailyVerse" }, "description": "Daily bilingual Bible verses" },
+    "/bookmarks/{bookmarkId}": { "schema": { "$ref": "#/entities/BibleBookmark" }, "description": "User Bible bookmarks" },
+    "/bibleStudyNotes/{noteId}": { "schema": { "$ref": "#/entities/BibleStudyNote" }, "description": "Personal Bible study notes and verse highlights" },
+    "/friendRequests/{reqId}": { "schema": { "$ref": "#/entities/FriendRequest" }, "description": "Friend connection requests" },
+    "/groups/{groupId}": { "schema": { "$ref": "#/entities/FellowshipGroup" }, "description": "Fellowship groups" },
+    "/groups/{groupId}/members/{uid}": { "schema": { "$ref": "#/entities/GroupMember" }, "description": "Group membership list" },
+    "/conversations/{convId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "Direct and group chat conversations" },
+    "/conversations/{convId}/messages/{msgId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Messages inside conversations" },
+    "/meetings/{meetingId}": { "schema": { "$ref": "#/entities/Meeting" }, "description": "Online meetings and live sessions" },
+    "/calls/{callId}": { "schema": { "$ref": "#/entities/CallLog" }, "description": "Call history logs" },
+    "/sermons/{sermonId}": { "schema": { "$ref": "#/entities/Sermon" }, "description": "Updesh sermons and media" },
+    "/sermons/{sermonId}/comments/{commentId}": { "schema": { "$ref": "#/entities/BroadcastComment" }, "description": "Live broadcast/sermon comments" },
+    "/donations/{donationId}": { "schema": { "$ref": "#/entities/Donation" }, "description": "Dan and Dashvansh records" },
+    "/paymentSettings/{settingId}": { "schema": { "$ref": "#/entities/PaymentSetting" }, "description": "Church bank/UPI/QR configuration" },
+    "/events/{eventId}": { "schema": { "$ref": "#/entities/ChurchEvent" }, "description": "Church events" },
+    "/events/{eventId}/attendance/{uid}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Event attendance records" },
+    "/notifications/{notifId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Notifications and announcements" },
+    "/supportRequests/{ticketId}": { "schema": { "$ref": "#/entities/SupportRequest" }, "description": "Member help and complaints" },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/ModerationReport" }, "description": "Moderation and abuse reports" },
+    "/activityLogs/{logId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Administrative activity logs" },
+    "/recycleBin/{itemId}": { "schema": { "$ref": "#/entities/RecycleBinItem" }, "description": "Trash and restore index" },
+    "/samajSeva/{entryId}": { "schema": { "$ref": "#/entities/SamajSevaEntry" }, "description": "Community service records with multi-media attachments" },
+    "/ministryInfo/{infoId}": { "schema": { "$ref": "#/entities/MinistryInfo" }, "description": "Semariya Church Ministry public details editable by admins" },
+    "/ministryGallery/{photoId}": { "schema": { "$ref": "#/entities/MinistryGalleryPhoto" }, "description": "Photos displayed in the About Ministry photo gallery" },
+    "/masihiGeet/{geetId}": { "schema": { "$ref": "#/entities/MasihiGeet" }, "description": "Songs added to any Masihi Geet hymnbook" },
+    "/geetFavorites/{favId}": { "schema": { "$ref": "#/entities/GeetFavorite" }, "description": "Personal favorite songs saved from every hymnbook" },
+    "/appConfig/{settingId}": { "schema": { "type": "object" }, "description": "Global application configuration including sound settings, app download link, and minimal lockdown flag (appConfig/lockdown)" },
+    "/storedFiles/{fileId}": { "schema": { "$ref": "#/entities/StoredFile" }, "description": "Persistent media file metadata and thumbnail" },
+    "/storedFiles/{fileId}/chunks/{chunkId}": { "schema": { "$ref": "#/entities/StoredFileChunk" }, "description": "Chunked media binary payload" },
+    "/pushSubscriptions/{subId}": { "schema": { "$ref": "#/entities/PushSubscription" }, "description": "Strictly owner-scoped Web Push subscriptions for lock-screen alerts" },
+    "/userLocations/{uid}": { "schema": { "$ref": "#/entities/UserLocation" }, "description": "Real-time GPS location record published by members for live map tracking by friends and Super Admin" },
+    "/userBlocks/{blockId}": { "schema": { "$ref": "#/entities/UserBlock" }, "description": "User-to-user chat block records blocking direct messages, files, and calls in both directions" },
+    "/privateContacts/{contactId}": { "schema": { "$ref": "#/entities/PrivateContact" }, "description": "Admin-only contact mobile numbers for prayer, emergency, donations, tithing, and community service submissions" }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SEMARIYA APP",
+  "description": "Bilingual Hindi and English Christian Church Community Management Platform for prayer requests, Bible study, fellowship groups, live meetings, sermons, messaging, audio/video calls, donations, tithing, events, attendance, and church administration.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

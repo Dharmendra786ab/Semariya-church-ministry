@@ -1,0 +1,43 @@
+{
+  "packageId": "org.semariya.churchapp",
+  "host": "ais-pre-7xx6pttyj6ydy2mczmisb7-264724996768.asia-southeast1.run.app",
+  "name": "Semariya Church Ministry",
+  "launcherName": "Semariya",
+  "display": "standalone",
+  "themeColor": "#085AAC",
+  "themeColorDark": "#063C73",
+  "navigationColor": "#085AAC",
+  "navigationColorDark": "#063C73",
+  "navigationDividerColor": "#085AAC",
+  "navigationDividerColorDark": "#063C73",
+  "backgroundColor": "#085AAC",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-7xx6pttyj6ydy2mczmisb7-264724996768.asia-southeast1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-7xx6pttyj6ydy2mczmisb7-264724996768.asia-southeast1.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "semariya"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-7xx6pttyj6ydy2mczmisb7-264724996768.asia-southeast1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ais-pre-7xx6pttyj6ydy2mczmisb7-264724996768.asia-southeast1.run.app/",
+  "minSdkVersion": 21,
+  "orientation": "portrait-primary",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}

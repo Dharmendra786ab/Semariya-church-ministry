@@ -1,0 +1,1375 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Primitive Helpers ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isSuperAdminEmail() {
+      return isVerified()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'dharmendrakumarbanshal@gmail.com';
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/userRoles/$(request.auth.uid)).data.role;
+    }
+
+    function hasRole(roles) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/userRoles/$(request.auth.uid))
+        && userRole() in roles;
+    }
+
+    function isSuperAdmin() {
+      return isSuperAdminEmail() || hasRole(['super_admin']);
+    }
+
+    function isAdmin() {
+      return isSuperAdminEmail() || hasRole(['admin', 'super_admin']);
+    }
+
+    function isPastorOrAdmin() {
+      return isSuperAdminEmail() || hasRole(['pastor', 'admin', 'super_admin']);
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptionalBool(data, key) {
+      return !(key in data) || (data[key] is bool);
+    }
+
+    function isOptionalNumber(data, key, minVal, maxVal) {
+      return !(key in data) || (data[key] is number && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidPublicProfile(data) {
+      return data.keys().hasAll(['uid', 'memberCode', 'fullName', 'role', 'status', 'onlineVisibility', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'memberCode', 'fullName', 'role', 'status', 'avatarUrl', 'bio', 'onlineVisibility', 'lastSeenAt', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidString(data.memberCode, 4, 24)
+        && data.memberCode.matches('^SMR-[A-Z0-9]+$')
+        && isValidString(data.fullName, 1, 120)
+        && data.role in ['member', 'pastor', 'admin', 'super_admin']
+        && data.status in ['active', 'suspended', 'deleted']
+        && isOptionalString(data, 'avatarUrl', 500)
+        && isOptionalString(data, 'bio', 300)
+        && data.onlineVisibility is bool
+        && isOptionalString(data, 'lastSeenAt', 40)
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidUserAccount(data) {
+      return data.keys().hasAll(['uid', 'memberCode', 'fullName', 'address', 'mobile', 'email', 'role', 'status', 'preferredLang', 'onlineVisibility', 'deletionRequested', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'memberCode', 'fullName', 'address', 'mobile', 'email', 'role', 'status', 'preferredLang', 'avatarUrl', 'onlineVisibility', 'deletionRequested', 'deletionReason', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidString(data.memberCode, 4, 24)
+        && data.memberCode.matches('^SMR-[A-Z0-9]+$')
+        && isValidString(data.fullName, 1, 120)
+        && isValidString(data.address, 0, 300)
+        && isValidString(data.mobile, 0, 25)
+        && isValidString(data.email, 3, 180)
+        && data.role in ['member', 'pastor', 'admin', 'super_admin']
+        && data.status in ['active', 'suspended', 'deleted']
+        && data.preferredLang in ['hi', 'en']
+        && isOptionalString(data, 'avatarUrl', 500)
+        && data.onlineVisibility is bool
+        && data.deletionRequested is bool
+        && isOptionalString(data, 'deletionReason', 500)
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidUserRole(data) {
+      return data.keys().hasAll(['uid', 'role', 'assignedBy', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'role', 'assignedBy', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.role in ['member', 'pastor', 'admin', 'super_admin']
+        && isValidString(data.assignedBy, 1, 128)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidPrayerRequest(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'details', 'isPrivate', 'status', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'address', 'mobile', 'details', 'isPrivate', 'isEmergency', 'acceptedBy', 'reminderStopped', 'reminderStoppedBy', 'reminderStoppedAt', 'status', 'responseText', 'respondedBy', 'attachmentUrl', 'attachmentName', 'attachmentType', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidString(data.name, 1, 120)
+        && isOptionalString(data, 'address', 300)
+        && isOptionalString(data, 'mobile', 25)
+        && isValidString(data.details, 3, 2500)
+        && data.isPrivate is bool
+        && (!('isEmergency' in data) || data.isEmergency is bool)
+        && (!('acceptedBy' in data) || (data.acceptedBy is list && data.acceptedBy.size() <= 500))
+        && (!('reminderStopped' in data) || data.reminderStopped is bool)
+        && isOptionalString(data, 'reminderStoppedBy', 120)
+        && isOptionalString(data, 'reminderStoppedAt', 40)
+        && data.status in ['submitted', 'praying', 'answered']
+        && isOptionalString(data, 'responseText', 2000)
+        && isOptionalString(data, 'respondedBy', 120)
+        && isOptionalString(data, 'attachmentUrl', 600)
+        && isOptionalString(data, 'attachmentName', 200)
+        && isOptionalString(data, 'attachmentType', 100)
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidDailyVerse(data) {
+      return data.keys().hasAll(['referenceHi', 'referenceEn', 'textHi', 'textEn', 'date', 'authorId', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['referenceHi', 'referenceEn', 'textHi', 'textEn', 'noteHi', 'noteEn', 'date', 'authorId', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidString(data.referenceHi, 1, 120)
+        && isValidString(data.referenceEn, 1, 120)
+        && isValidString(data.textHi, 1, 1500)
+        && isValidString(data.textEn, 1, 1500)
+        && isOptionalString(data, 'noteHi', 1000)
+        && isOptionalString(data, 'noteEn', 1000)
+        && isValidString(data.date, 4, 20)
+        && isValidId(data.authorId)
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidBookmark(data) {
+      return data.keys().hasAll(['ownerId', 'bookId', 'chapter', 'verse', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'bookId', 'chapter', 'verse', 'note', 'isContinueReading', 'createdAt'])
+        && isValidId(data.ownerId)
+        && isValidString(data.bookId, 1, 64)
+        && data.chapter is number && data.chapter >= 1 && data.chapter <= 150
+        && data.verse is number && data.verse >= 1 && data.verse <= 200
+        && isOptionalString(data, 'note', 500)
+        && isOptionalBool(data, 'isContinueReading')
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidBibleStudyNote(data) {
+      return data.keys().hasAll(['ownerId', 'bookId', 'bookNameHi', 'bookNameEn', 'chapter', 'verse', 'note', 'highlightColor', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'bookId', 'bookNameHi', 'bookNameEn', 'chapter', 'verse', 'verseTextHi', 'verseTextEn', 'note', 'highlightColor', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidString(data.bookId, 1, 64)
+        && isValidString(data.bookNameHi, 1, 80)
+        && isValidString(data.bookNameEn, 1, 80)
+        && data.chapter is number && data.chapter >= 1 && data.chapter <= 150
+        && data.verse is number && data.verse >= 1 && data.verse <= 200
+        && isOptionalString(data, 'verseTextHi', 1000)
+        && isOptionalString(data, 'verseTextEn', 1000)
+        && isValidString(data.note, 1, 2000)
+        && data.highlightColor in ['none', 'gold', 'blue', 'green']
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidFriendRequest(data) {
+      return data.keys().hasAll(['senderId', 'receiverId', 'senderName', 'receiverName', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['senderId', 'receiverId', 'senderName', 'receiverName', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.senderId)
+        && isValidId(data.receiverId)
+        && data.senderId != data.receiverId
+        && isValidString(data.senderName, 1, 120)
+        && isValidString(data.receiverName, 1, 120)
+        && data.status in ['pending', 'accepted', 'rejected']
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidGroup(data) {
+      return data.keys().hasAll(['name', 'description', 'creatorId', 'memberCount', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'description', 'creatorId', 'memberCount', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidString(data.name, 2, 120)
+        && isValidString(data.description, 0, 600)
+        && isValidId(data.creatorId)
+        && data.memberCount is number && data.memberCount >= 0 && data.memberCount <= 5000
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidGroupMember(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'role', 'joinedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'role', 'joinedAt'])
+        && isValidId(data.uid)
+        && isValidString(data.fullName, 1, 120)
+        && data.role in ['owner', 'moderator', 'member']
+        && isValidString(data.joinedAt, 10, 40);
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll(['type', 'participantIds', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'type', 'title', 'groupId', 'creatorId', 'adminIds', 'adminOnlyMessaging', 'participantIds',
+          'lastMessageText', 'lastMessageAt', 'lastSenderId', 'lastSenderName', 'deletedBy',
+          'isDeleted', 'createdAt', 'updatedAt'
+        ])
+        && data.type in ['direct', 'group']
+        && isOptionalString(data, 'title', 120)
+        && isOptionalString(data, 'groupId', 128)
+        && isOptionalString(data, 'creatorId', 128)
+        && (!('adminIds' in data) || (data.adminIds is list && data.adminIds.size() <= 50 && (data.adminIds.size() == 0 || data.adminIds[0] is string)))
+        && isOptionalBool(data, 'adminOnlyMessaging')
+        && data.participantIds is list
+        && data.participantIds.size() >= 1
+        && data.participantIds.size() <= 50
+        && data.participantIds[0] is string
+        && isOptionalString(data, 'lastMessageText', 300)
+        && isOptionalString(data, 'lastMessageAt', 40)
+        && isOptionalString(data, 'lastSenderId', 128)
+        && isOptionalString(data, 'lastSenderName', 120)
+        && (!('deletedBy' in data) || (data.deletedBy is list && data.deletedBy.size() <= 50))
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidBlockId(id) {
+      return id is string && id.size() >= 4 && id.size() <= 260 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUserBlock(data) {
+      return data.keys().hasAll(['blockerId', 'blockedId', 'createdAt'])
+        && data.keys().hasOnly(['blockerId', 'blockedId', 'blockedName', 'createdAt'])
+        && isValidId(data.blockerId)
+        && isValidId(data.blockedId)
+        && isOptionalString(data, 'blockedName', 120)
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isUserBlockedBetween(uidA, uidB) {
+      return exists(/databases/$(database)/documents/userBlocks/$(uidA + '__' + uidB))
+        || exists(/databases/$(database)/documents/userBlocks/$(uidB + '__' + uidA));
+    }
+
+    function isDirectConvBlocked(convData) {
+      return convData.type == 'direct'
+        && convData.participantIds.size() == 2
+        && isUserBlockedBetween(convData.participantIds[0], convData.participantIds[1]);
+    }
+
+    function isGroupConvAdmin(convData) {
+      return isAdmin()
+        || ('creatorId' in convData && convData.creatorId == request.auth.uid)
+        || ('adminIds' in convData && convData.adminIds is list && request.auth.uid in convData.adminIds)
+        || (!('creatorId' in convData) && !('adminIds' in convData) && 'lastSenderId' in convData && convData.lastSenderId == request.auth.uid);
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['senderId', 'senderName', 'text', 'isDeleted', 'createdAt'])
+        && data.keys().hasOnly([
+          'senderId', 'senderName', 'text',
+          'attachmentUrl', 'attachmentName', 'attachmentType',
+          'locationLat', 'locationLng', 'locationLabel', 'linkUrl',
+          'replyToId', 'replyToText', 'forwarded',
+          'isDeleted', 'unsent', 'deletedAt', 'deletedBy', 'readBy', 'createdAt'
+        ])
+        && isValidId(data.senderId)
+        && isValidString(data.senderName, 1, 120)
+        && isValidString(data.text, 0, 3000)
+        && isOptionalString(data, 'attachmentUrl', 600)
+        && isOptionalString(data, 'attachmentName', 200)
+        && isOptionalString(data, 'attachmentType', 100)
+        && isOptionalNumber(data, 'locationLat', -90, 90)
+        && isOptionalNumber(data, 'locationLng', -180, 180)
+        && isOptionalString(data, 'locationLabel', 200)
+        && isOptionalString(data, 'linkUrl', 600)
+        && isOptionalString(data, 'replyToId', 128)
+        && isOptionalString(data, 'replyToText', 200)
+        && isOptionalBool(data, 'forwarded')
+        && data.isDeleted is bool
+        && isOptionalBool(data, 'unsent')
+        && isOptionalString(data, 'deletedAt', 40)
+        && isOptionalString(data, 'deletedBy', 128)
+        && (!('readBy' in data) || (data.readBy is list && data.readBy.size() <= 100))
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidMeeting(data) {
+      return data.keys().hasAll(['title', 'description', 'scheduledDate', 'scheduledTime', 'hostId', 'hostName', 'roomCode', 'status', 'recordingAllowed', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'description', 'scheduledDate', 'scheduledTime', 'hostId', 'hostName', 'roomCode', 'status', 'recordingAllowed', 'maxParticipants', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidString(data.title, 2, 160)
+        && isValidString(data.description, 0, 1000)
+        && isValidString(data.scheduledDate, 4, 20)
+        && isValidString(data.scheduledTime, 2, 20)
+        && isValidId(data.hostId)
+        && isValidString(data.hostName, 1, 120)
+        && isValidId(data.roomCode)
+        && data.status in ['scheduled', 'live', 'ended']
+        && data.recordingAllowed is bool
+        && isOptionalNumber(data, 'maxParticipants', 2, 100)
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidCallLog(data) {
+      return data.keys().hasAll(['roomId', 'callerId', 'callerName', 'callType', 'status', 'createdAt'])
+        && data.keys().hasOnly(['roomId', 'callerId', 'callerName', 'calleeId', 'calleeName', 'participantIds', 'callType', 'status', 'durationSec', 'createdAt'])
+        && isValidId(data.roomId)
+        && isValidId(data.callerId)
+        && isValidString(data.callerName, 1, 120)
+        && isOptionalString(data, 'calleeId', 128)
+        && isOptionalString(data, 'calleeName', 120)
+        && (!('participantIds' in data) || (data.participantIds is list && data.participantIds.size() >= 1 && data.participantIds.size() <= 100 && data.participantIds[0] is string))
+        && data.callType in ['audio', 'video', 'group_audio', 'group_video']
+        && data.status in ['initiated', 'ringing', 'connected', 'ended', 'missed']
+        && isOptionalNumber(data, 'durationSec', 0, 86400)
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidSermon(data) {
+      return data.keys().hasAll(['title', 'description', 'speaker', 'sermonDate', 'mediaType', 'downloadAllowed', 'published', 'authorId', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'description', 'contentText', 'speaker', 'sermonDate', 'mediaUrl', 'mediaType', 'downloadAllowed', 'published', 'authorId', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidString(data.title, 2, 200)
+        && isValidString(data.description, 0, 1000)
+        && isOptionalString(data, 'contentText', 10000)
+        && isValidString(data.speaker, 1, 120)
+        && isValidString(data.sermonDate, 4, 20)
+        && isOptionalString(data, 'mediaUrl', 600)
+        && data.mediaType in ['text', 'image', 'audio', 'video']
+        && data.downloadAllowed is bool
+        && data.published is bool
+        && isValidId(data.authorId)
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidComment(data) {
+      return data.keys().hasAll(['authorId', 'authorName', 'text', 'createdAt'])
+        && data.keys().hasOnly(['authorId', 'authorName', 'text', 'createdAt'])
+        && isValidId(data.authorId)
+        && isValidString(data.authorName, 1, 120)
+        && isValidString(data.text, 1, 500)
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidDonation(data) {
+      return data.keys().hasAll(['ownerId', 'kind', 'donorName', 'amount', 'paymentMethod', 'status', 'receiptNumber', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'kind', 'donorName', 'address', 'mobile', 'amount', 'paymentMethod', 'transactionId', 'proofUrl', 'razorpayOrderId', 'razorpayPaymentId', 'status', 'receiptNumber', 'verifiedBy', 'notes', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.kind in ['donation', 'tithing']
+        && isValidString(data.donorName, 1, 120)
+        && isOptionalString(data, 'address', 300)
+        && isOptionalString(data, 'mobile', 25)
+        && data.amount is number && data.amount > 0 && data.amount <= 100000000
+        && data.paymentMethod in ['razorpay', 'upi', 'bank_transfer']
+        && isOptionalString(data, 'transactionId', 120)
+        && isOptionalString(data, 'proofUrl', 600)
+        && isOptionalString(data, 'razorpayOrderId', 120)
+        && isOptionalString(data, 'razorpayPaymentId', 120)
+        && data.status in ['pending', 'successful', 'rejected', 'failed']
+        && isValidString(data.receiptNumber, 4, 64)
+        && isOptionalString(data, 'verifiedBy', 120)
+        && isOptionalString(data, 'notes', 500)
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidPaymentSetting(data) {
+      return data.keys().hasAll(['accountName', 'bankName', 'accountNumber', 'ifscCode', 'upiId', 'updatedAt'])
+        && data.keys().hasOnly(['accountName', 'accountHolderName', 'bankName', 'accountNumber', 'ifscCode', 'branchName', 'upiId', 'qrImageUrl', 'paymentContactName', 'paymentMobile', 'updatedBy', 'updatedAt'])
+        && isValidString(data.accountName, 1, 160)
+        && isOptionalString(data, 'accountHolderName', 160)
+        && isValidString(data.bankName, 0, 160)
+        && isValidString(data.accountNumber, 0, 60)
+        && isValidString(data.ifscCode, 0, 20)
+        && isOptionalString(data, 'branchName', 160)
+        && isValidString(data.upiId, 0, 120)
+        && isOptionalString(data, 'qrImageUrl', 600)
+        && isOptionalString(data, 'paymentContactName', 120)
+        && isOptionalString(data, 'paymentMobile', 25)
+        && isOptionalString(data, 'updatedBy', 128)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll(['title', 'description', 'eventDate', 'eventTime', 'location', 'creatorId', 'attendanceCount', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'description', 'eventDate', 'eventTime', 'location', 'creatorId', 'attendanceCount', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidString(data.title, 2, 160)
+        && isValidString(data.description, 0, 1200)
+        && isValidString(data.eventDate, 4, 20)
+        && isValidString(data.eventTime, 2, 20)
+        && isValidString(data.location, 1, 200)
+        && isValidId(data.creatorId)
+        && data.attendanceCount is number && data.attendanceCount >= 0 && data.attendanceCount <= 50000
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidAttendance(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'status', 'markedBy', 'markedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'status', 'markedBy', 'markedAt'])
+        && isValidId(data.uid)
+        && isValidString(data.fullName, 1, 120)
+        && data.status in ['present', 'absent', 'excused']
+        && isValidId(data.markedBy)
+        && isValidString(data.markedAt, 10, 40);
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['title', 'message', 'category', 'authorId', 'isDeleted', 'createdAt'])
+        && data.keys().hasOnly([
+          'title', 'message', 'category', 'targetUserId', 'authorId', 'authorName',
+          'isPrivate', 'isEmergency', 'acceptedBy', 'reminderStopped', 'reminderStoppedBy', 'reminderStoppedAt',
+          'sourceType', 'sourceId', 'fullDetails',
+          'attachmentUrl', 'attachmentName', 'attachmentType',
+          'metaPrimary', 'metaSecondary',
+          'readBy', 'dismissedBy', 'isDeleted', 'updatedAt', 'createdAt'
+        ])
+        && isValidString(data.title, 1, 160)
+        && isValidString(data.message, 1, 1000)
+        && data.category in ['announcement', 'meeting', 'sermon', 'verse', 'event', 'prayer', 'donation', 'samajseva']
+        && isOptionalString(data, 'targetUserId', 128)
+        && isValidId(data.authorId)
+        && isOptionalString(data, 'authorName', 120)
+        && (!('isPrivate' in data) || data.isPrivate is bool)
+        && (!('isEmergency' in data) || data.isEmergency is bool)
+        && (!('acceptedBy' in data) || (data.acceptedBy is list && data.acceptedBy.size() <= 500))
+        && (!('reminderStopped' in data) || data.reminderStopped is bool)
+        && isOptionalString(data, 'reminderStoppedBy', 120)
+        && isOptionalString(data, 'reminderStoppedAt', 40)
+        && (!('sourceType' in data) || data.sourceType in ['announcement', 'event', 'prayer', 'donation', 'sermon', 'meeting', 'verse', 'samajseva'])
+        && isOptionalString(data, 'sourceId', 128)
+        && isOptionalString(data, 'fullDetails', 4000)
+        && isOptionalString(data, 'attachmentUrl', 600)
+        && isOptionalString(data, 'attachmentName', 200)
+        && isOptionalString(data, 'attachmentType', 100)
+        && isOptionalString(data, 'metaPrimary', 240)
+        && isOptionalString(data, 'metaSecondary', 300)
+        && (!('readBy' in data) || (data.readBy is list && data.readBy.size() <= 500))
+        && (!('dismissedBy' in data) || (data.dismissedBy is list && data.dismissedBy.size() <= 500))
+        && data.isDeleted is bool
+        && isOptionalString(data, 'updatedAt', 40)
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidSupportRequest(data) {
+      return data.keys().hasAll(['ownerId', 'memberName', 'subject', 'message', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'memberName', 'subject', 'message', 'status', 'adminResponse', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidString(data.memberName, 1, 120)
+        && isValidString(data.subject, 2, 160)
+        && isValidString(data.message, 3, 2000)
+        && data.status in ['open', 'in_progress', 'resolved']
+        && isOptionalString(data, 'adminResponse', 2000)
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['reporterId', 'targetType', 'targetId', 'reason', 'status', 'createdAt'])
+        && data.keys().hasOnly(['reporterId', 'targetType', 'targetId', 'reason', 'attachments', 'status', 'createdAt'])
+        && isValidId(data.reporterId)
+        && data.targetType in ['user', 'message', 'prayer', 'group']
+        && isValidId(data.targetId)
+        && isValidString(data.reason, 1, 1000)
+        && (!('attachments' in data) || (
+          data.attachments is list
+          && data.attachments.size() <= 10
+          && (data.attachments.size() == 0 || (
+            data.attachments[0] is map
+            && data.attachments[0].keys().hasAll(['url', 'name', 'mimeType', 'kind'])
+            && data.attachments[0].url is string && data.attachments[0].url.size() <= 600
+            && data.attachments[0].name is string && data.attachments[0].name.size() <= 200
+            && data.attachments[0].mimeType is string && data.attachments[0].mimeType.size() <= 120
+            && data.attachments[0].kind in ['image', 'video', 'audio', 'file', 'pdf']
+          ))
+        ))
+        && data.status in ['open', 'reviewed', 'resolved']
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['actorId', 'actorName', 'action', 'entityType', 'entityId', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['actorId', 'actorName', 'action', 'entityType', 'entityId', 'summary', 'createdAt'])
+        && isValidId(data.actorId)
+        && isValidString(data.actorName, 1, 120)
+        && isValidString(data.action, 1, 100)
+        && isValidString(data.entityType, 1, 80)
+        && isValidId(data.entityId)
+        && isValidString(data.summary, 1, 500)
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidRecycleBinItem(data) {
+      return data.keys().hasAll(['collectionName', 'docId', 'title', 'deletedBy', 'deletedByName', 'deletedAt'])
+        && data.keys().hasOnly(['collectionName', 'docId', 'title', 'deletedBy', 'deletedByName', 'deletedAt'])
+        && isValidString(data.collectionName, 1, 80)
+        && isValidId(data.docId)
+        && isValidString(data.title, 1, 200)
+        && isValidId(data.deletedBy)
+        && isValidString(data.deletedByName, 1, 120)
+        && isValidString(data.deletedAt, 10, 40);
+    }
+
+    function isValidSamajSeva(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'category', 'name', 'serviceDate', 'details', 'attachments', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'category', 'name', 'address', 'mobile', 'serviceDate', 'beneficiaries', 'details', 'attachments', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidString(data.title, 2, 200)
+        && data.category in ['food', 'education', 'health', 'clothing', 'relief', 'other']
+        && isValidString(data.name, 1, 120)
+        && isOptionalString(data, 'address', 300)
+        && isOptionalString(data, 'mobile', 25)
+        && isValidString(data.serviceDate, 4, 20)
+        && isOptionalNumber(data, 'beneficiaries', 0, 100000)
+        && isValidString(data.details, 3, 4000)
+        && data.attachments is list
+        && data.attachments.size() <= 15
+        && (data.attachments.size() == 0 || (
+          data.attachments[0] is map
+          && data.attachments[0].keys().hasAll(['url', 'name', 'mimeType', 'kind'])
+          && data.attachments[0].url is string && data.attachments[0].url.size() <= 600
+          && data.attachments[0].name is string && data.attachments[0].name.size() <= 200
+          && data.attachments[0].mimeType is string && data.attachments[0].mimeType.size() <= 120
+          && data.attachments[0].kind in ['image', 'video', 'file']
+        ))
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidMinistryInfo(data) {
+      return data.keys().hasAll(['ministryName', 'contactEmail', 'contactPhone', 'address', 'aboutText', 'updatedAt'])
+        && data.keys().hasOnly(['ministryName', 'contactEmail', 'contactPhone', 'address', 'pastorName', 'worshipTimings', 'aboutText', 'updatedBy', 'updatedAt'])
+        && isValidString(data.ministryName, 2, 160)
+        && isValidString(data.contactEmail, 0, 180)
+        && isValidString(data.contactPhone, 0, 40)
+        && isValidString(data.address, 0, 500)
+        && isOptionalString(data, 'pastorName', 120)
+        && isOptionalString(data, 'worshipTimings', 500)
+        && isValidString(data.aboutText, 1, 5000)
+        && isOptionalString(data, 'updatedBy', 128)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidMinistryGalleryPhoto(data) {
+      return data.keys().hasAll(['imageUrl', 'fileName', 'mimeType', 'authorId', 'authorName', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['imageUrl', 'fileName', 'mimeType', 'caption', 'authorId', 'authorName', 'isDeleted', 'createdAt', 'updatedAt'])
+        && isValidString(data.imageUrl, 1, 600)
+        && isValidString(data.fileName, 1, 200)
+        && isValidString(data.mimeType, 1, 120)
+        && isOptionalString(data, 'caption', 300)
+        && isValidId(data.authorId)
+        && isValidString(data.authorName, 1, 120)
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidMasihiGeet(data) {
+      return data.keys().hasAll(['number', 'category', 'titleHi', 'titleEn', 'lyricsHi', 'lyricsEn', 'authorId', 'authorName', 'isDeleted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['bookId', 'number', 'category', 'titleHi', 'titleEn', 'credit', 'scriptureRef', 'lyricsHi', 'lyricsEn', 'authorId', 'authorName', 'replacesBuiltInId', 'hiddenBuiltIn', 'isDeleted', 'createdAt', 'updatedAt'])
+        && (!('bookId' in data) || data.bookId in ['masihi', 'bagheli', 'aradhana', 'bhajan', 'ccf', 'hindi_worship', 'kailbari', 'christian', 'madhur', 'ajadi'])
+        && data.number is number && data.number >= 1 && data.number <= 10000
+        && data.category in ['praise', 'grace', 'prayer', 'cross', 'easter', 'christmas', 'spirit', 'psalm', 'fellowship', 'other']
+        && isValidString(data.titleHi, 0, 160)
+        && isValidString(data.titleEn, 0, 160)
+        && (data.titleHi.size() >= 1 || data.titleEn.size() >= 1)
+        && isOptionalString(data, 'credit', 160)
+        && isOptionalString(data, 'scriptureRef', 160)
+        && isValidString(data.lyricsHi, 0, 10000)
+        && isValidString(data.lyricsEn, 0, 10000)
+        && (data.lyricsHi.size() >= 3 || data.lyricsEn.size() >= 3)
+        && isValidId(data.authorId)
+        && isValidString(data.authorName, 1, 120)
+        && isOptionalString(data, 'replacesBuiltInId', 128)
+        && isOptionalBool(data, 'hiddenBuiltIn')
+        && data.isDeleted is bool
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidGeetFavorite(data) {
+      return data.keys().hasAll(['ownerId', 'songId', 'bookId', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'songId', 'bookId', 'createdAt'])
+        && isValidId(data.ownerId)
+        && isValidId(data.songId)
+        && data.bookId in ['masihi', 'bagheli', 'aradhana', 'bhajan', 'ccf', 'hindi_worship', 'kailbari', 'christian', 'madhur', 'ajadi']
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidStoredFile(data) {
+      return data.keys().hasAll(['fileId', 'ownerId', 'name', 'mimeType', 'size', 'chunkCount', 'createdAt'])
+        && data.keys().hasOnly(['fileId', 'ownerId', 'name', 'mimeType', 'size', 'chunkCount', 'thumbnailDataUrl', 'createdAt'])
+        && isValidId(data.fileId)
+        && isValidId(data.ownerId)
+        && isValidString(data.name, 1, 200)
+        && isValidString(data.mimeType, 1, 120)
+        && data.size is number && data.size >= 1 && data.size <= 15728640
+        && data.chunkCount is number && data.chunkCount >= 1 && data.chunkCount <= 64
+        && isOptionalString(data, 'thumbnailDataUrl', 80000)
+        && isValidString(data.createdAt, 10, 40);
+    }
+
+    function isValidStoredFileChunk(data) {
+      return data.keys().hasAll(['ownerId', 'index', 'data'])
+        && data.keys().hasOnly(['ownerId', 'index', 'data'])
+        && isValidId(data.ownerId)
+        && data.index is number && data.index >= 0 && data.index <= 63
+        && isValidString(data.data, 1, 750000);
+    }
+
+    function isValidPushSubscription(data) {
+      return data.keys().hasAll(['ownerId', 'endpoint', 'p256dh', 'auth', 'isPastorOrAdmin', 'vapidPublicKey', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'endpoint', 'p256dh', 'auth', 'isPastorOrAdmin', 'vapidPublicKey', 'deviceLabel', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidString(data.endpoint, 12, 1200)
+        && data.endpoint.matches('^https://.*')
+        && isValidString(data.p256dh, 10, 300)
+        && isValidString(data.auth, 6, 200)
+        && data.isPastorOrAdmin is bool
+        && isValidString(data.vapidPublicKey, 20, 200)
+        && isOptionalString(data, 'deviceLabel', 160)
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidUserLocation(data) {
+      return data.keys().hasAll(['uid', 'fullName', 'lat', 'lng', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'avatarUrl', 'role', 'lat', 'lng', 'accuracy', 'address', 'updatedAt'])
+        && isValidId(data.uid)
+        && isValidString(data.fullName, 1, 120)
+        && isOptionalString(data, 'avatarUrl', 500)
+        && isOptionalString(data, 'role', 40)
+        && data.lat is number
+        && data.lng is number
+        && (!('accuracy' in data) || data.accuracy is number)
+        && isOptionalString(data, 'address', 300)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    function isValidPrivateContact(data) {
+      return data.keys().hasAll(['ownerId', 'entityType', 'entityId', 'mobile', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'entityType', 'entityId', 'mobile', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.entityType in ['prayer', 'donation', 'samajseva', 'event', 'other']
+        && isValidId(data.entityId)
+        && isValidString(data.mobile, 1, 25)
+        && isValidString(data.createdAt, 10, 40)
+        && isValidString(data.updatedAt, 10, 40);
+    }
+
+    // ---- Collection Rules ----
+
+    // Connection check doc
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // Non-PII public member directory
+    match /publicProfiles/{uid} {
+      allow get: if isValidId(uid) && isSignedIn();
+      allow list: if isSignedIn() && (existing().status != 'deleted' || isSuperAdmin());
+      allow create: if isValidId(uid) && isOwner(uid) && isValidPublicProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().status == 'active'
+        && (incoming().role == 'member' || isSuperAdminEmail());
+      allow update: if isValidId(uid) && isSignedIn() && isValidPublicProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && (
+          (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'avatarUrl', 'bio', 'onlineVisibility', 'lastSeenAt', 'updatedAt'])) ||
+          (isAdmin() && existing().role != 'super_admin' && incoming().role != 'super_admin') ||
+          isSuperAdmin()
+        );
+      allow delete: if isValidId(uid) && isSuperAdmin();
+    }
+
+    // Private member accounts (PII strictly restricted to Owner or Admin/Pastor)
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isPastorOrAdmin());
+      allow list: if isPastorOrAdmin();
+      allow create: if isValidId(uid) && isOwner(uid) && isValidUserAccount(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().status == 'active'
+        && incoming().deletionRequested == false
+        && (incoming().role == 'member' || isSuperAdminEmail());
+      allow update: if isValidId(uid) && isSignedIn() && isValidUserAccount(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && (
+          (isOwner(uid) && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'address', 'mobile', 'preferredLang', 'avatarUrl', 'onlineVisibility', 'deletionRequested', 'deletionReason', 'updatedAt'])) ||
+          (isAdmin() && existing().role != 'super_admin' && incoming().role != 'super_admin') ||
+          isSuperAdmin()
+        );
+      allow delete: if isValidId(uid) && ((isAdmin() && existing().role != 'super_admin') || isSuperAdmin());
+    }
+
+    // Authoritative RBAC roles
+    match /userRoles/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isPastorOrAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(uid) && isValidUserRole(incoming())
+        && incoming().uid == uid
+        && (isSuperAdmin() || (isAdmin() && incoming().role != 'super_admin'));
+      allow update: if isValidId(uid) && isValidUserRole(incoming())
+        && incoming().uid == uid
+        && (isSuperAdmin() || (isAdmin() && existing().role != 'super_admin' && incoming().role != 'super_admin'));
+      allow delete: if isValidId(uid) && isSuperAdmin();
+    }
+
+    // Prayer Requests (private prayers strictly restricted)
+    match /prayerRequests/{requestId} {
+      allow get: if isValidId(requestId) && isSignedIn() && (
+        existing().ownerId == request.auth.uid
+        || (existing().isPrivate == false && existing().isDeleted == false)
+        || isPastorOrAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().ownerId == request.auth.uid
+        || (existing().isPrivate == false && existing().isDeleted == false)
+        || isPastorOrAdmin()
+      );
+      allow create: if isValidId(requestId) && isSignedIn() && isValidPrayerRequest(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'submitted'
+        && incoming().isDeleted == false
+        && (!('reminderStopped' in incoming()) || incoming().reminderStopped == false)
+        && !('responseText' in incoming())
+        && !('respondedBy' in incoming());
+      allow update: if isValidId(requestId) && isSignedIn() && isValidPrayerRequest(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (isPastorOrAdmin() && !incoming().diff(existing()).affectedKeys().hasAny(['reminderStopped', 'reminderStoppedBy', 'reminderStoppedAt'])) ||
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly(['details', 'isPrivate', 'isDeleted', 'reminderStopped', 'updatedAt'])) ||
+          (
+            existing().isPrivate == false
+            && existing().isDeleted == false
+            && ('isEmergency' in existing())
+            && existing().isEmergency == true
+            && incoming().diff(existing()).affectedKeys().hasOnly(['acceptedBy'])
+            && request.auth.uid in incoming().acceptedBy
+            && (!('acceptedBy' in existing()) || incoming().acceptedBy.hasAll(existing().acceptedBy))
+          )
+        );
+      allow delete: if isValidId(requestId) && (isPastorOrAdmin() || isOwner(existing().ownerId));
+    }
+
+    // Daily Bible Verses
+    match /dailyVerses/{verseId} {
+      allow get: if isValidId(verseId) && isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow list: if isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow create: if isValidId(verseId) && isPastorOrAdmin() && isValidDailyVerse(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().isDeleted == false;
+      allow update: if isValidId(verseId) && isPastorOrAdmin() && isValidDailyVerse(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(verseId) && isAdmin();
+    }
+
+    // Personal Bible Bookmarks
+    match /bookmarks/{bookmarkId} {
+      allow get: if isValidId(bookmarkId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(bookmarkId) && isSignedIn() && isValidBookmark(incoming()) && incoming().ownerId == request.auth.uid;
+      allow update: if isValidId(bookmarkId) && isSignedIn() && isValidBookmark(incoming())
+        && existing().ownerId == request.auth.uid && incoming().ownerId == existing().ownerId;
+      allow delete: if isValidId(bookmarkId) && isSignedIn() && existing().ownerId == request.auth.uid;
+    }
+
+    // Personal Bible Study Notes & Verse Highlights (strictly owner-scoped)
+    match /bibleStudyNotes/{noteId} {
+      allow get: if isValidId(noteId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(noteId) && isSignedIn() && isValidBibleStudyNote(incoming())
+        && incoming().ownerId == request.auth.uid;
+      allow update: if isValidId(noteId) && isSignedIn() && isValidBibleStudyNote(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(noteId) && isSignedIn() && existing().ownerId == request.auth.uid;
+    }
+
+    // Friend Requests
+    match /friendRequests/{reqId} {
+      allow get: if isValidId(reqId) && isSignedIn() && (existing().senderId == request.auth.uid || existing().receiverId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().senderId == request.auth.uid || existing().receiverId == request.auth.uid || isAdmin());
+      allow create: if isValidId(reqId) && isSignedIn() && isValidFriendRequest(incoming())
+        && incoming().senderId == request.auth.uid
+        && incoming().status == 'pending';
+      allow update: if isValidId(reqId) && isSignedIn() && isValidFriendRequest(incoming())
+        && incoming().senderId == existing().senderId
+        && incoming().receiverId == existing().receiverId
+        && (
+          isAdmin() ||
+          (existing().receiverId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+      allow delete: if isValidId(reqId) && isSignedIn() && (existing().senderId == request.auth.uid || existing().receiverId == request.auth.uid || isAdmin());
+    }
+
+    // User-to-user Chat Block Records (blockId = blockerId + "__" + blockedId)
+    match /userBlocks/{blockId} {
+      allow get: if isValidBlockId(blockId) && isSignedIn() && (
+        existing().blockerId == request.auth.uid
+        || existing().blockedId == request.auth.uid
+        || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().blockerId == request.auth.uid
+        || existing().blockedId == request.auth.uid
+        || isAdmin()
+      );
+      allow create: if isValidBlockId(blockId) && isSignedIn()
+        && isValidUserBlock(incoming())
+        && incoming().blockerId == request.auth.uid
+        && incoming().blockedId != request.auth.uid
+        && blockId == incoming().blockerId + '__' + incoming().blockedId;
+      allow update: if false;
+      allow delete: if isValidBlockId(blockId) && isSignedIn() && (
+        existing().blockerId == request.auth.uid || isSuperAdmin()
+      );
+    }
+
+    // Fellowship Groups & Members
+    match /groups/{groupId} {
+      allow get: if isValidId(groupId) && isSignedIn() && (existing().isDeleted == false || isAdmin());
+      allow list: if isSignedIn() && (existing().isDeleted == false || isAdmin());
+      allow create: if isValidId(groupId) && isSignedIn() && isValidGroup(incoming())
+        && incoming().creatorId == request.auth.uid && incoming().isDeleted == false;
+      allow update: if isValidId(groupId) && isSignedIn() && isValidGroup(incoming())
+        && incoming().creatorId == existing().creatorId
+        && incoming().createdAt == existing().createdAt
+        && (
+          isOwner(existing().creatorId) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['memberCount', 'updatedAt'])
+            && (incoming().memberCount == existing().memberCount + 1 || incoming().memberCount == existing().memberCount - 1)) ||
+          isAdmin()
+        );
+      allow delete: if isValidId(groupId) && isAdmin();
+
+      match /members/{uid} {
+        allow get: if isValidId(uid) && isSignedIn() && existing().uid is string;
+        allow list: if isSignedIn() && existing().uid is string;
+        allow create: if isValidId(uid) && isSignedIn() && isValidGroupMember(incoming())
+          && incoming().uid == uid
+          && (
+            get(/databases/$(database)/documents/groups/$(groupId)).data.creatorId == request.auth.uid ||
+            isAdmin()
+          );
+        allow update: if isValidId(uid) && isSignedIn() && isValidGroupMember(incoming())
+          && incoming().uid == existing().uid
+          && (get(/databases/$(database)/documents/groups/$(groupId)).data.creatorId == request.auth.uid || isAdmin());
+        allow delete: if isValidId(uid) && isSignedIn()
+          && (uid == request.auth.uid || get(/databases/$(database)/documents/groups/$(groupId)).data.creatorId == request.auth.uid || isAdmin());
+      }
+    }
+
+    // Conversations & Real-time Messages
+    match /conversations/{convId} {
+      allow get: if isValidId(convId) && isSignedIn() && (
+        request.auth.uid in existing().participantIds
+        || (existing().type == 'group' && existing().groupId is string && exists(/databases/$(database)/documents/groups/$(existing().groupId)/members/$(request.auth.uid)))
+        || isSuperAdmin()
+        || (isAdmin() && existing().isDeleted == false)
+      );
+      allow list: if isSignedIn() && (
+        request.auth.uid in existing().participantIds
+        || isSuperAdmin()
+        || (isAdmin() && existing().isDeleted == false)
+      );
+      allow create: if isValidId(convId) && isSignedIn() && isValidConversation(incoming())
+        && request.auth.uid in incoming().participantIds
+        && incoming().isDeleted == false
+        && (
+          incoming().type == 'direct' ||
+          (
+            (!('creatorId' in incoming()) || incoming().creatorId == request.auth.uid) &&
+            (!('adminIds' in incoming()) || request.auth.uid in incoming().adminIds)
+          )
+        );
+      allow update: if isValidId(convId) && isSignedIn() && isValidConversation(incoming())
+        && (
+          isSuperAdmin() ||
+          (existing().isDeleted == false
+            && incoming().isDeleted == false
+            && request.auth.uid in existing().participantIds
+            && (
+              existing().type == 'direct' ||
+              isGroupConvAdmin(existing()) ||
+              ('adminOnlyMessaging' in existing() && existing().adminOnlyMessaging == false) ||
+              incoming().diff(existing()).affectedKeys().hasOnly(['deletedBy', 'updatedAt'])
+            )
+            && (
+              incoming().diff(existing()).affectedKeys().hasOnly(['deletedBy', 'updatedAt']) ||
+              !isDirectConvBlocked(existing())
+            )
+            && incoming().diff(existing()).affectedKeys().hasOnly(['lastMessageText', 'lastMessageAt', 'lastSenderId', 'lastSenderName', 'updatedAt', 'deletedBy'])) ||
+          (existing().isDeleted == false
+            && incoming().isDeleted == false
+            && existing().type == 'group'
+            && incoming().type == 'group'
+            && isGroupConvAdmin(existing())
+            && request.auth.uid in incoming().participantIds
+            && incoming().diff(existing()).affectedKeys().hasOnly(['lastMessageText', 'lastMessageAt', 'lastSenderId', 'lastSenderName', 'updatedAt', 'title', 'participantIds', 'adminIds', 'adminOnlyMessaging', 'deletedBy'])) ||
+          (existing().isDeleted == false
+            && incoming().isDeleted == false
+            && existing().type == 'group'
+            && incoming().type == 'group'
+            && request.auth.uid in existing().participantIds
+            && !(request.auth.uid in incoming().participantIds)
+            && existing().participantIds.hasAll(incoming().participantIds)
+            && incoming().participantIds.size() == existing().participantIds.size() - 1
+            && (!('adminIds' in incoming()) || !('adminIds' in existing()) || (!(request.auth.uid in incoming().adminIds) && existing().adminIds.hasAll(incoming().adminIds)))
+            && incoming().diff(existing()).affectedKeys().hasOnly(['participantIds', 'adminIds', 'updatedAt'])) ||
+          (existing().isDeleted == false
+            && incoming().isDeleted == true
+            && existing().type == 'group'
+            && incoming().type == 'group'
+            && (isGroupConvAdmin(existing()) || isPastorOrAdmin())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['isDeleted', 'updatedAt']))
+        );
+      allow delete: if isValidId(convId) && isSuperAdmin();
+
+      match /messages/{msgId} {
+        allow get: if isValidId(msgId) && isSignedIn() && (
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantIds
+          || isSuperAdmin()
+          || (isAdmin() && existing().isDeleted == false)
+        );
+        allow list: if isSignedIn() && (
+          request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantIds
+          || isSuperAdmin()
+          || (isAdmin() && existing().isDeleted == false)
+        );
+        allow create: if isValidId(msgId) && isSignedIn() && isValidMessage(incoming())
+          && incoming().senderId == request.auth.uid
+          && incoming().isDeleted == false
+          && !isDirectConvBlocked(get(/databases/$(database)/documents/conversations/$(convId)).data)
+          && (
+            isAdmin() ||
+            (
+              request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantIds
+              && (
+                get(/databases/$(database)/documents/conversations/$(convId)).data.type == 'direct' ||
+                isGroupConvAdmin(get(/databases/$(database)/documents/conversations/$(convId)).data) ||
+                ('adminOnlyMessaging' in get(/databases/$(database)/documents/conversations/$(convId)).data
+                  && get(/databases/$(database)/documents/conversations/$(convId)).data.adminOnlyMessaging == false)
+              )
+            )
+          );
+        allow update: if isValidId(msgId) && isSignedIn() && isValidMessage(incoming())
+          && incoming().senderId == existing().senderId
+          && (
+            isSuperAdmin() ||
+            (existing().senderId == request.auth.uid
+              && incoming().diff(existing()).affectedKeys().hasOnly(['isDeleted', 'unsent', 'deletedAt', 'deletedBy'])) ||
+            (request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participantIds
+              && incoming().diff(existing()).affectedKeys().hasOnly(['readBy'])
+              && incoming().readBy is list
+              && incoming().readBy.size() <= 100
+              && request.auth.uid in incoming().readBy
+              && (!('readBy' in existing()) || incoming().readBy.hasAll(existing().readBy)))
+          );
+        allow delete: if isValidId(msgId) && isSuperAdmin();
+      }
+    }
+
+    // Online Meetings (only Admin or Pastor can create meeting links)
+    match /meetings/{meetingId} {
+      allow get: if isValidId(meetingId) && isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow list: if isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow create: if isValidId(meetingId) && isPastorOrAdmin() && isValidMeeting(incoming())
+        && incoming().hostId == request.auth.uid && incoming().isDeleted == false;
+      allow update: if isValidId(meetingId) && isPastorOrAdmin() && isValidMeeting(incoming())
+        && incoming().hostId == existing().hostId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(meetingId) && isAdmin();
+    }
+
+    // Call History Logs
+    match /calls/{callId} {
+      allow get: if isValidId(callId) && isSignedIn() && (
+        existing().callerId == request.auth.uid
+        || existing().calleeId == request.auth.uid
+        || ('participantIds' in existing() && existing().participantIds is list && request.auth.uid in existing().participantIds)
+        || isAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().callerId == request.auth.uid
+        || existing().calleeId == request.auth.uid
+        || ('participantIds' in existing() && existing().participantIds is list && request.auth.uid in existing().participantIds)
+        || isAdmin()
+      );
+      allow create: if isValidId(callId) && isSignedIn() && isValidCallLog(incoming()) && incoming().callerId == request.auth.uid
+        && (!('calleeId' in incoming()) || !(incoming().calleeId is string) || incoming().calleeId == '' || !isUserBlockedBetween(request.auth.uid, incoming().calleeId));
+      allow update: if isValidId(callId) && isSignedIn() && isValidCallLog(incoming())
+        && incoming().callerId == existing().callerId
+        && (existing().callerId == request.auth.uid || existing().calleeId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(callId) && isSignedIn() && (existing().callerId == request.auth.uid || existing().calleeId == request.auth.uid || ('participantIds' in existing() && request.auth.uid in existing().participantIds) || isAdmin());
+    }
+
+    // Sermons (Updesh) & Live Comments
+    match /sermons/{sermonId} {
+      allow get: if isValidId(sermonId) && isSignedIn() && ((existing().published == true && existing().isDeleted == false) || isPastorOrAdmin());
+      allow list: if isSignedIn() && ((existing().published == true && existing().isDeleted == false) || isPastorOrAdmin());
+      allow create: if isValidId(sermonId) && isPastorOrAdmin() && isValidSermon(incoming());
+      allow update: if isValidId(sermonId) && isPastorOrAdmin() && isValidSermon(incoming()) && incoming().authorId == existing().authorId;
+      allow delete: if isValidId(sermonId) && isAdmin();
+
+      match /comments/{commentId} {
+        allow get: if isValidId(commentId) && isSignedIn() && existing().authorId is string;
+        allow list: if isSignedIn() && existing().authorId is string;
+        allow create: if isValidId(commentId) && isSignedIn() && isValidComment(incoming()) && incoming().authorId == request.auth.uid;
+        allow delete: if isValidId(commentId) && isSignedIn() && (existing().authorId == request.auth.uid || isPastorOrAdmin());
+      }
+    }
+
+    // Donations & Tithing (PROTECTED financial records)
+    match /donations/{donationId} {
+      allow get, list: if isSignedIn();
+      allow create: if isValidId(donationId) && isSignedIn() && isValidDonation(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'pending'
+        && !('verifiedBy' in incoming());
+      allow update: if isValidId(donationId) && isSignedIn() && isValidDonation(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().receiptNumber == existing().receiptNumber
+        && incoming().amount == existing().amount
+        && incoming().kind == existing().kind
+        && incoming().paymentMethod == existing().paymentMethod
+        && incoming().createdAt == existing().createdAt
+        && (!('proofUrl' in existing()) || incoming().proofUrl == existing().proofUrl)
+        && (!('transactionId' in existing()) || incoming().transactionId == existing().transactionId)
+        && (
+          isSuperAdmin() ||
+          (isAdmin() && existing().status != 'successful')
+        );
+      // Financial records protected from unauthorized deletion; only Super Admin may delete
+      allow delete: if isValidId(donationId) && isSuperAdmin();
+    }
+
+    // Payment Settings (Bank, IFSC, UPI, QR)
+    match /paymentSettings/{settingId} {
+      allow get: if isValidId(settingId) && isSignedIn();
+      allow list: if isSignedIn();
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidPaymentSetting(incoming());
+      allow delete: if isValidId(settingId) && isSuperAdmin();
+    }
+
+    // Church Events & Attendance
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow list: if isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow create, update: if isValidId(eventId) && isPastorOrAdmin() && isValidEvent(incoming());
+      allow delete: if isValidId(eventId) && isAdmin();
+
+      match /attendance/{uid} {
+        allow get: if isValidId(uid) && (isOwner(uid) || isPastorOrAdmin());
+        allow list: if (isSignedIn() && existing().uid == request.auth.uid) || isPastorOrAdmin();
+        allow create, update: if isValidId(uid) && isValidAttendance(incoming())
+          && exists(/databases/$(database)/documents/events/$(eventId))
+          && ((isOwner(uid) && incoming().uid == uid && incoming().markedBy == uid) || isPastorOrAdmin());
+        allow delete: if isValidId(uid) && isAdmin();
+      }
+    }
+
+    // Notifications & Announcements
+    match /notifications/{notifId} {
+      allow get: if isValidId(notifId) && isSignedIn() && (
+        existing().targetUserId == 'all'
+        || existing().targetUserId == request.auth.uid
+        || (existing().targetUserId == 'admins' && isPastorOrAdmin())
+        || isPastorOrAdmin()
+      );
+      allow list: if isSignedIn() && (
+        existing().targetUserId == 'all'
+        || existing().targetUserId == request.auth.uid
+        || (existing().targetUserId == 'admins' && isPastorOrAdmin())
+        || isPastorOrAdmin()
+      );
+      allow create: if isValidId(notifId) && isSignedIn() && isValidNotification(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().isDeleted == false
+        && (
+          isPastorOrAdmin()
+          || (incoming().category == 'donation' && incoming().targetUserId == 'admins')
+          || (incoming().category == 'prayer' && (incoming().targetUserId == 'admins' || incoming().targetUserId == 'all'))
+          || (incoming().category == 'samajseva' && incoming().targetUserId == 'all')
+        );
+      allow update: if isValidId(notifId) && isSignedIn() && isValidNotification(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && (
+          (
+            (existing().targetUserId == 'all' || existing().targetUserId == request.auth.uid)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['readBy', 'dismissedBy', 'acceptedBy'])
+            && incoming().diff(existing()).affectedKeys().size() >= 1
+            && (
+              !('readBy' in incoming().diff(existing()).affectedKeys())
+              || (request.auth.uid in incoming().readBy && (!('readBy' in existing()) || incoming().readBy.hasAll(existing().readBy)))
+            )
+            && (
+              !('dismissedBy' in incoming().diff(existing()).affectedKeys())
+              || (request.auth.uid in incoming().dismissedBy && (!('dismissedBy' in existing()) || incoming().dismissedBy.hasAll(existing().dismissedBy)))
+            )
+            && (
+              !('acceptedBy' in incoming().diff(existing()).affectedKeys())
+              || (request.auth.uid in incoming().acceptedBy && (!('acceptedBy' in existing()) || incoming().acceptedBy.hasAll(existing().acceptedBy)))
+            )
+          )
+          || isAdmin()
+          || (isPastorOrAdmin() && !incoming().diff(existing()).affectedKeys().hasAny(['reminderStopped', 'reminderStoppedBy', 'reminderStoppedAt']))
+          || (
+            isOwner(existing().authorId)
+            && existing().category == 'prayer'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['isDeleted', 'reminderStopped', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(notifId) && (
+        isPastorOrAdmin()
+        || (isOwner(existing().authorId) && existing().category == 'prayer')
+      );
+    }
+
+    // Support Requests & Complaints
+    match /supportRequests/{ticketId} {
+      allow get: if isValidId(ticketId) && isSignedIn() && (existing().ownerId == request.auth.uid || isPastorOrAdmin());
+      allow list: if isSignedIn() && (existing().ownerId == request.auth.uid || isPastorOrAdmin());
+      allow create: if isValidId(ticketId) && isSignedIn() && isValidSupportRequest(incoming())
+        && incoming().ownerId == request.auth.uid && incoming().status == 'open';
+      allow update: if isValidId(ticketId) && isPastorOrAdmin() && isValidSupportRequest(incoming())
+        && incoming().ownerId == existing().ownerId;
+      allow delete: if isValidId(ticketId) && isAdmin();
+    }
+
+    // Moderation Reports
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(reportId) && isSignedIn() && isValidReport(incoming())
+        && incoming().reporterId == request.auth.uid && incoming().status == 'open';
+      allow update: if isValidId(reportId) && isAdmin() && isValidReport(incoming());
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    // Activity Logs (Admins may delete old audit logs; updates remain disabled)
+    match /activityLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isSignedIn() && isValidActivityLog(incoming()) && incoming().actorId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    // Recycle Bin index
+    match /recycleBin/{itemId} {
+      allow get: if isValidId(itemId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, delete: if isValidId(itemId) && isAdmin();
+      allow update: if false;
+    }
+
+    // Samaj Seva (Community Service records with multi-media attachments)
+    match /samajSeva/{entryId} {
+      allow get: if isValidId(entryId) && isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow list: if isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow create: if isValidId(entryId) && isSignedIn() && isValidSamajSeva(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().isDeleted == false;
+      allow update: if isValidId(entryId) && isSignedIn() && isValidSamajSeva(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && (isOwner(existing().ownerId) || isPastorOrAdmin());
+      allow delete: if isValidId(entryId) && isAdmin();
+    }
+
+    // Semariya Church Ministry public information (Admin editable, Member readable)
+    match /ministryInfo/{infoId} {
+      allow get: if isValidId(infoId) && isSignedIn();
+      allow list: if isSignedIn() && existing().ministryName is string;
+      allow create, update: if isValidId(infoId) && isValidMinistryInfo(incoming()) && isAdmin();
+      allow delete: if isValidId(infoId) && isSuperAdmin();
+    }
+
+    // Ministry Photo Gallery inside About Ministry section
+    match /ministryGallery/{photoId} {
+      allow get: if isValidId(photoId) && isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow list: if isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow create: if isValidId(photoId) && isVerified() && isValidMinistryGalleryPhoto(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().isDeleted == false
+        && isPastorOrAdmin();
+      allow update: if isValidId(photoId) && isVerified() && isValidMinistryGalleryPhoto(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && isPastorOrAdmin()
+        && (
+          isAdmin()
+          || (isOwner(existing().authorId) && incoming().diff(existing()).affectedKeys().hasOnly(['caption', 'isDeleted', 'updatedAt']))
+        );
+      allow delete: if isValidId(photoId) && isVerified() && isAdmin();
+    }
+
+    // Masihi Geet Books (bilingual hymns/songs added by members, moderated by Pastor/Admin)
+    match /masihiGeet/{geetId} {
+      allow get: if isValidId(geetId) && isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow list: if isSignedIn() && (existing().isDeleted == false || isPastorOrAdmin());
+      allow create: if isValidId(geetId) && isSignedIn() && isValidMasihiGeet(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().isDeleted == false
+        && ((!('replacesBuiltInId' in incoming()) && !('hiddenBuiltIn' in incoming())) || isSuperAdmin());
+      allow update: if isValidId(geetId) && isSignedIn() && isValidMasihiGeet(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && (isOwner(existing().authorId) || isPastorOrAdmin())
+        && (isSuperAdmin() || !incoming().diff(existing()).affectedKeys().hasAny(['replacesBuiltInId', 'hiddenBuiltIn']));
+      allow delete: if isValidId(geetId) && isAdmin();
+    }
+
+    // Personal Favorite Songs across all hymnbooks (strictly owner-scoped)
+    match /geetFavorites/{favId} {
+      allow get: if isValidId(favId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(favId) && isSignedIn() && isValidGeetFavorite(incoming())
+        && incoming().ownerId == request.auth.uid;
+      allow update: if isValidId(favId) && isSignedIn() && isValidGeetFavorite(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(favId) && isSignedIn() && existing().ownerId == request.auth.uid;
+    }
+
+    // App configuration & download settings (public readable by exact doc ID so login screen can read app download link)
+    // Global configuration (soundSettings, lockdown) may ONLY be created/updated/deleted by Super Admin.
+    match /appConfig/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if isAdmin();
+      allow create, update: if isValidId(settingId)
+        && (isSuperAdmin() || (settingId != 'soundSettings' && settingId != 'lockdown' && isAdmin()))
+        && incoming() is map
+        && incoming().keys().size() <= 40
+        && (
+          settingId != 'soundSettings' ||
+          (
+            incoming().keys().hasAll(['callRingtoneId', 'notificationToneId', 'reminderToneId', 'messageToneId', 'updatedAt'])
+            && incoming().keys().hasOnly(['callRingtoneId', 'notificationToneId', 'reminderToneId', 'messageToneId', 'updatedAt', 'updatedBy', 'updatedByName'])
+            && isValidString(incoming().callRingtoneId, 2, 64)
+            && isValidString(incoming().notificationToneId, 2, 64)
+            && isValidString(incoming().reminderToneId, 2, 64)
+            && isValidString(incoming().messageToneId, 2, 64)
+            && isValidString(incoming().updatedAt, 10, 40)
+            && isOptionalString(incoming(), 'updatedBy', 128)
+            && isOptionalString(incoming(), 'updatedByName', 120)
+          )
+        )
+        && (
+          settingId != 'lockdown' ||
+          (
+            isSuperAdmin()
+            && incoming().keys().hasAll(['enabled', 'updatedAt'])
+            && incoming().keys().hasOnly(['enabled', 'updatedAt'])
+            && incoming().enabled is bool
+            && isValidString(incoming().updatedAt, 10, 40)
+          )
+        );
+      allow delete: if isValidId(settingId) && isSuperAdmin();
+    }
+
+    // Persistent media metadata & chunked binary storage (survives server restarts)
+    match /storedFiles/{fileId} {
+      allow get: if isValidId(fileId) && isSignedIn() && existing().ownerId is string;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(fileId) && isSignedIn() && isValidStoredFile(incoming())
+        && incoming().fileId == fileId
+        && incoming().ownerId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isValidId(fileId) && isSignedIn() && (isOwner(existing().ownerId) || isAdmin());
+
+      match /chunks/{chunkId} {
+        allow get: if isValidId(chunkId) && isSignedIn()
+          && exists(/databases/$(database)/documents/storedFiles/$(fileId));
+        allow list: if isSignedIn()
+          && exists(/databases/$(database)/documents/storedFiles/$(fileId));
+        allow create: if isValidId(chunkId) && isSignedIn() && isValidStoredFileChunk(incoming())
+          && incoming().ownerId == request.auth.uid
+          && exists(/databases/$(database)/documents/storedFiles/$(fileId))
+          && get(/databases/$(database)/documents/storedFiles/$(fileId)).data.ownerId == request.auth.uid;
+        allow update: if false;
+        allow delete: if isValidId(chunkId) && isSignedIn() && (isOwner(existing().ownerId) || isAdmin());
+      }
+    }
+
+    // Strictly owner-scoped Web Push subscriptions (endpoint/keys NEVER readable by other users)
+    match /pushSubscriptions/{subId} {
+      allow get: if isValidId(subId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(subId) && isSignedIn() && isValidPushSubscription(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == incoming().updatedAt
+        && (incoming().isPastorOrAdmin == false || isPastorOrAdmin());
+      allow update: if isValidId(subId) && isSignedIn() && isValidPushSubscription(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && (incoming().isPastorOrAdmin == false || isPastorOrAdmin())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['endpoint', 'p256dh', 'auth', 'isPastorOrAdmin', 'vapidPublicKey', 'deviceLabel', 'updatedAt']);
+      allow delete: if isValidId(subId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Real-time GPS location published by members (readable by signed-in members & Super Admin, writable by owner)
+    match /userLocations/{uid} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(uid) && isSignedIn()
+        && request.auth.uid == uid
+        && isValidUserLocation(incoming())
+        && incoming().uid == uid;
+      allow delete: if isValidId(uid) && isSignedIn() && (request.auth.uid == uid || isSuperAdmin());
+    }
+
+    // Strictly Admin-only contact mobile numbers for Prayer, Emergency, Dan/Dashvansh, Samaj Seva, etc.
+    match /privateContacts/{contactId} {
+      allow get: if isValidId(contactId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(contactId) && isSignedIn() && isValidPrivateContact(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == incoming().updatedAt
+        && contactId == incoming().entityType + '_' + incoming().entityId;
+      allow update: if isValidId(contactId) && isSignedIn() && isValidPrivateContact(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().entityType == existing().entityType
+        && incoming().entityId == existing().entityId
+        && incoming().createdAt == existing().createdAt
+        && (isAdmin() || (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly(['mobile', 'updatedAt'])));
+      allow delete: if isValidId(contactId) && isAdmin();
+    }
+  }
+}
